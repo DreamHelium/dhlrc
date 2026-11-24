@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dhlrc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 03:51+0800\n"
+"POT-Creation-Date: 2026-11-24 19:21+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -237,7 +237,7 @@ msgstr ""
 msgid "Please select an index."
 msgstr ""
 
-#: ../../src/blockreaderui.cpp:482 ../../common-rs/src/util.rs:45
+#: ../../src/blockreaderui.cpp:482 ../../common-rs/src/util.rs:42
 msgid "Out of memory!"
 msgstr ""
 
@@ -258,7 +258,7 @@ msgstr ""
 msgid "This function is not implemented yet!"
 msgstr ""
 
-#: ../../src/configobjectui.cpp:69 ../../dhlrc-tui/src/cli.rs:231
+#: ../../src/configobjectui.cpp:69 ../../dhlrc-tui/src/cli.rs:235
 msgid "Options"
 msgstr ""
 
@@ -275,7 +275,7 @@ msgstr ""
 msgid "&Cancel"
 msgstr ""
 
-#: ../../src/detachabletabwidget.cpp:54 ../../src/mainwindow.cpp:1771
+#: ../../src/detachabletabwidget.cpp:54 ../../src/mainwindow.cpp:1777
 msgid "Return to tabs"
 msgstr ""
 
@@ -304,8 +304,8 @@ msgid "%1 item(s)"
 msgstr ""
 
 #: ../../src/dhdirectoryui.cpp:89 ../../src/dhdirectoryui.cpp:280
-#: ../../src/mainwindow.cpp:799 ../../src/mainwindow.cpp:863
-#: ../../src/mainwindow.cpp:1255
+#: ../../src/mainwindow.cpp:805 ../../src/mainwindow.cpp:869
+#: ../../src/mainwindow.cpp:1261
 msgid "Program Directories"
 msgstr ""
 
@@ -329,7 +329,7 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: ../../src/dhdirectoryui.cpp:113 ../../dhlrc-tui/src/ui/command.rs:1052
+#: ../../src/dhdirectoryui.cpp:113 ../../dhlrc-tui/src/ui/command.rs:1063
 msgid "Path"
 msgstr ""
 
@@ -396,7 +396,7 @@ msgid ""
 "it needs again."
 msgstr ""
 
-#: ../../src/dhhelpui.cpp:46 ../../src/mainwindow.cpp:795
+#: ../../src/dhhelpui.cpp:46 ../../src/mainwindow.cpp:801
 msgid "Quick Start"
 msgstr ""
 
@@ -412,7 +412,7 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
-#: ../../src/dhhelpui.cpp:188 ../../src/mainwindow.cpp:734
+#: ../../src/dhhelpui.cpp:188 ../../src/mainwindow.cpp:740
 msgid "Search..."
 msgstr ""
 
@@ -949,8 +949,68 @@ msgid ""
 "the resource files for this version have been downloaded in the settings."
 msgstr ""
 
+#: ../../src/dhupdateui.cpp:17
+msgid "Check for Updates"
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:23 ../../src/dhupdateui.cpp:83
+msgid "Checking for updates..."
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:43 ../../src/dhupdateui.cpp:131
+msgid "Open Release Page"
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:45
+msgid "Check Again"
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:104
+msgid "Could not check for updates."
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:107
+msgid "GitHub did not answer. Check the network connection and try again."
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:114
+msgid "Current: %1"
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:115
+msgid "Latest: %1"
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:119 ../../dhlrc-tui/src/update.rs:56
+msgid "You are using the latest version."
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:122
+msgid "The newest release is %1."
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:123
+msgid "The newest commit is %1."
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:127
+msgid "A new version is available."
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:130
+msgid "Open the release page to download it."
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:135
+msgid "New commits have been pushed since this build."
+msgstr ""
+
+#: ../../src/dhupdateui.cpp:136
+msgid "Open Commit Page"
+msgstr ""
+
 #: ../../src/externalnbtreaderui.cpp:31 ../../src/externalnbtreaderui.cpp:47
-#: ../../src/externalnbtreaderui.cpp:275 ../../src/mainwindow.cpp:804
+#: ../../src/externalnbtreaderui.cpp:275 ../../src/mainwindow.cpp:810
 msgid "NBT Reader"
 msgstr ""
 
@@ -1094,79 +1154,83 @@ msgid ""
 "Run the built-in interface self-check and exit (development builds only)"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:98
+#: ../../src/mainwindow.cpp:99
 msgid "Preview..."
 msgstr ""
 
-#: ../../src/mainwindow.cpp:100
+#: ../../src/mainwindow.cpp:101
 msgid "Shows how the loading order and the rule sort sample names."
 msgstr ""
 
-#: ../../src/mainwindow.cpp:209 ../../dhlrc-core/src/schema.rs:203
+#: ../../src/mainwindow.cpp:210 ../../dhlrc-core/src/schema.rs:203
 msgid "Multi-Region Display Name"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:214
+#: ../../src/mainwindow.cpp:215
 msgid "Name pattern:"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:218
+#: ../../src/mainwindow.cpp:219
 msgid "Insert a placeholder:"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:221
+#: ../../src/mainwindow.cpp:222
 msgid "File name"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:224 ../../src/regionmodifyui.cpp:174
+#: ../../src/mainwindow.cpp:225 ../../src/regionmodifyui.cpp:174
 #: ../../src/regionmodifyui.cpp:175
 msgid "Region name"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:228
+#: ../../src/mainwindow.cpp:229
 msgid "Preview with these sample values:"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:232
+#: ../../src/mainwindow.cpp:233
 msgid "Sample file name"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:236
+#: ../../src/mainwindow.cpp:237
 msgid "Sample region name"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:245
+#: ../../src/mainwindow.cpp:246
 msgid ""
 "${file} is replaced with the file name, ${region} with the region name "
 "inside the file. They can be used in any order and repeated. Anything else "
 "is kept as written."
 msgstr ""
 
-#: ../../src/mainwindow.cpp:385 ../../src/uicheck.cpp:344
+#: ../../src/mainwindow.cpp:386 ../../src/uicheck.cpp:344
 msgid "Pre&view..."
 msgstr ""
 
-#: ../../src/mainwindow.cpp:675
+#: ../../src/mainwindow.cpp:676
 msgid "Config"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:685 ../../src/mainwindow.cpp:687
+#: ../../src/mainwindow.cpp:686 ../../src/mainwindow.cpp:688
 msgid "&Help"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:686
+#: ../../src/mainwindow.cpp:687
 msgid "&About"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:699 ../../src/notificationcenterui.cpp:494
+#: ../../src/mainwindow.cpp:689
+msgid "Check for &Updates..."
+msgstr ""
+
+#: ../../src/mainwindow.cpp:704 ../../src/notificationcenterui.cpp:494
 msgid "Open Log Folder"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:777
+#: ../../src/mainwindow.cpp:783
 msgid "Welcome!"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:786
+#: ../../src/mainwindow.cpp:792
 msgid ""
 "If you don't know how to use, we provide some helps. Just click \"Help -> "
 "Help\" to see them.\n"
@@ -1174,72 +1238,72 @@ msgid ""
 "Also we provide some quick start to help you use."
 msgstr ""
 
-#: ../../src/mainwindow.cpp:808
+#: ../../src/mainwindow.cpp:814
 msgid "Add Files to Regions"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:812 ../../src/mainwindow.cpp:824
-#: ../../src/mainwindow.cpp:857 ../../src/mainwindow.cpp:1140
-#: ../../src/mainwindow.cpp:2200 ../../src/mainwindow.cpp:2408
+#: ../../src/mainwindow.cpp:818 ../../src/mainwindow.cpp:830
+#: ../../src/mainwindow.cpp:863 ../../src/mainwindow.cpp:1146
+#: ../../src/mainwindow.cpp:2206 ../../src/mainwindow.cpp:2414
 msgid "Manage Region"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:819 ../../src/manageregionui.cpp:170
+#: ../../src/mainwindow.cpp:825 ../../src/manageregionui.cpp:170
 msgid "Load Example Projection"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:855
+#: ../../src/mainwindow.cpp:861
 msgid "NBT File Reader"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:859
+#: ../../src/mainwindow.cpp:865
 msgid "Region Reader/Modifier"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:861 ../../dhlrc-tui/src/ui/mod.rs:292
+#: ../../src/mainwindow.cpp:867 ../../dhlrc-tui/src/ui/mod.rs:292
 #: ../../dhlrc-tui/src/ui/mod.rs:2051
 msgid "Settings"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:865 ../../src/mainwindow.cpp:1153
-#: ../../src/mainwindow.cpp:2211 ../../src/notificationcenterui.cpp:355
+#: ../../src/mainwindow.cpp:871 ../../src/mainwindow.cpp:1159
+#: ../../src/mainwindow.cpp:2217 ../../src/notificationcenterui.cpp:355
 msgid "Notifications & Log"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:970
+#: ../../src/mainwindow.cpp:976
 msgid "Select Cache Directory"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:1000
+#: ../../src/mainwindow.cpp:1006
 msgid "reading"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:1001
+#: ../../src/mainwindow.cpp:1007
 msgid "writing"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:1008
+#: ../../src/mainwindow.cpp:1014
 msgid "Use saved options for %1 (%2) instead of asking"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:1011
+#: ../../src/mainwindow.cpp:1017
 msgid ""
 "Use the options below for every %1 operation instead of asking each time."
 msgstr ""
 
-#: ../../src/mainwindow.cpp:1199
+#: ../../src/mainwindow.cpp:1205
 msgid "No NBT readers are open yet."
 msgstr ""
 
-#: ../../src/mainwindow.cpp:1220
+#: ../../src/mainwindow.cpp:1226
 msgid "New Reader Tab"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:1223
+#: ../../src/mainwindow.cpp:1229
 msgid "New Reader Window"
 msgstr ""
 
-#: ../../src/mainwindow.cpp:1587
+#: ../../src/mainwindow.cpp:1593
 msgid "No regions have been loaded yet."
 msgstr ""
 
@@ -1322,7 +1386,7 @@ msgid "Saving failed"
 msgstr ""
 
 #: ../../src/manageregionui.cpp:620 ../../src/manageregionui.cpp:671
-#: ../../dhlrc-tui/src/ui/command.rs:999 ../../dhlrc-tui/src/ui/mod.rs:508
+#: ../../dhlrc-tui/src/ui/command.rs:1009 ../../dhlrc-tui/src/ui/mod.rs:508
 msgid "Saved"
 msgstr ""
 
@@ -1481,7 +1545,7 @@ msgid ""
 "Item icons need this version's client jar, which has not been downloaded yet."
 msgstr ""
 
-#: ../../src/notificationcenterui.cpp:160 ../../dhlrc-tui/src/ui/command.rs:917
+#: ../../src/notificationcenterui.cpp:160 ../../dhlrc-tui/src/ui/command.rs:927
 msgid "Error"
 msgstr ""
 
@@ -2046,19 +2110,19 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: ../../common-rs/src/util.rs:63 ../../region-schem-rs/src/output.rs:46
+#: ../../common-rs/src/util.rs:52 ../../region-schem-rs/src/output.rs:46
 msgid "Null pointer detected"
 msgstr ""
 
-#: ../../common-rs/src/util.rs:129 ../../region-rs/src/file.rs:79
+#: ../../common-rs/src/util.rs:118 ../../region-rs/src/file.rs:79
 msgid "Uncompressing data."
 msgstr ""
 
-#: ../../common-rs/src/util.rs:130
+#: ../../common-rs/src/util.rs:119
 msgid "The compressing operation is cancelled."
 msgstr ""
 
-#: ../../common-rs/src/util.rs:149
+#: ../../common-rs/src/util.rs:138
 msgid "Uncompress finish!"
 msgstr ""
 
@@ -2535,118 +2599,124 @@ msgstr ""
 msgid "Print a shell completion script"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:52
+#: ../../dhlrc-tui/src/cli.rs:51
+msgid ""
+"Check GitHub for a newer release, or for newer commits when there is no "
+"release"
+msgstr ""
+
+#: ../../dhlrc-tui/src/cli.rs:56
 msgid ""
 "Directory holding the region modules (default: `region_module/` next to the "
 "executable)"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:59
+#: ../../dhlrc-tui/src/cli.rs:63
 msgid ""
 "Directory holding the object codecs (default: `load_module/` next to the "
 "executable)"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:66
+#: ../../dhlrc-tui/src/cli.rs:70
 msgid ""
 "Which modules to report. `all` lists both region modules and object codecs, "
 "`region` only the region modules, and `load` only the object codecs; the "
 "default is `all`"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:73
+#: ../../dhlrc-tui/src/cli.rs:77
 msgid "Also print the path of every library"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:77
+#: ../../dhlrc-tui/src/cli.rs:81
 msgid "The structure file to load and draw"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:81
+#: ../../dhlrc-tui/src/cli.rs:85
 msgid "Where to write the PNG (default: `render.png` next to the input)"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:85
+#: ../../dhlrc-tui/src/cli.rs:89
 msgid "The picture's size in pixels (default: `960x540`)"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:89
+#: ../../dhlrc-tui/src/cli.rs:93
 msgid "Degrees around the world's y axis; 0 looks from the south"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:93
+#: ../../dhlrc-tui/src/cli.rs:97
 msgid "Degrees above the horizon; 90 looks straight down"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:98
+#: ../../dhlrc-tui/src/cli.rs:102
 msgid ""
 "How far the camera stands from the region's middle, in blocks. Without it "
 "the region is framed to fill the picture"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:104
+#: ../../dhlrc-tui/src/cli.rs:108
 msgid "Draw without perspective, so parallel lines stay parallel"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:109
+#: ../../dhlrc-tui/src/cli.rs:113
 msgid ""
 "Put the block outline around the block at this region coordinate, the way "
 "the Qt view highlights the block the mouse is over (`X,Y,Z`)"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:116
+#: ../../dhlrc-tui/src/cli.rs:120
 msgid ""
 "A flat colour (`rrggbb`, with or without a leading `#`) to put behind the "
 "blocks. Without it the PNG keeps its transparent background"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:123
+#: ../../dhlrc-tui/src/cli.rs:127
 msgid ""
 "The `libregion_rs` library the region modules import `region_new` from. The "
 "default looks next to the executable and beside the region modules"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:130
+#: ../../dhlrc-tui/src/cli.rs:134
 msgid ""
 "A client jar (or another zip laid out like one) to read blockstates, models "
 "and textures from"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:137
+#: ../../dhlrc-tui/src/cli.rs:141
 msgid ""
 "The cache directory holding the client jar and the downloaded asset objects. "
 "Without it the configured cache directory is used"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:143
+#: ../../dhlrc-tui/src/cli.rs:147
 msgid "The version whose client jar under the cache directory to read"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:148
+#: ../../dhlrc-tui/src/cli.rs:152
 msgid ""
 "Never fetch a missing client jar, even when the configuration allows it. A "
 "version's block models and textures are only in that jar, so without one "
 "(here or as `--jar`) the picture comes out empty"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:156
+#: ../../dhlrc-tui/src/cli.rs:160
 msgid ""
 "Which region of a multi-region file to draw, by index or by name. Without it "
 "the first region is used"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:163
+#: ../../dhlrc-tui/src/cli.rs:167
 msgid ""
 "The files to predict; each one is loaded as well unless --predict is given, "
 "so the history learns the real time"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:170
+#: ../../dhlrc-tui/src/cli.rs:174
 msgid ""
 "Only predict, without loading the files and without recording a measurement"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:177
+#: ../../dhlrc-tui/src/cli.rs:181
 msgid ""
 "Estimate the load time and the memory the load will need, without loading "
 "the file. The estimate reads the region headers (the block count and "
@@ -2654,69 +2724,69 @@ msgid ""
 "a measurement"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:185
+#: ../../dhlrc-tui/src/cli.rs:189
 msgid "Print the predictions as JSON, for scripts"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:189
+#: ../../dhlrc-tui/src/cli.rs:193
 msgid "Load the files but do not add the measurement to the history"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:193
+#: ../../dhlrc-tui/src/cli.rs:197
 msgid "Forget every measured load in the history"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:198
+#: ../../dhlrc-tui/src/cli.rs:202
 msgid ""
 "Use this file for the measured history instead of the one in the cache "
 "directory (a test or an installation with a read-only cache)"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:205
+#: ../../dhlrc-tui/src/cli.rs:209
 msgid ""
 "The shell to emit a completion script for: `bash`, `elvish`, `fish`, "
 "`powershell` or `zsh`"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:212
+#: ../../dhlrc-tui/src/cli.rs:216
 msgid ""
 "Install into this directory instead of the shell's own completion directory. "
 "The shell's conventional file name is used inside it"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:218
+#: ../../dhlrc-tui/src/cli.rs:222
 msgid "Print the script to standard output instead of installing it"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:223
+#: ../../dhlrc-tui/src/cli.rs:227
 msgid "Usage:"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:227
+#: ../../dhlrc-tui/src/cli.rs:231
 msgid "Arguments"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:235
+#: ../../dhlrc-tui/src/cli.rs:239
 msgid "Commands"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:239
+#: ../../dhlrc-tui/src/cli.rs:243
 msgid "Print help"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:243
+#: ../../dhlrc-tui/src/cli.rs:247
 msgid "Print version"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:247
+#: ../../dhlrc-tui/src/cli.rs:251
 msgid "Minimum level written to the log file: debug, info, warning or error"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:251
+#: ../../dhlrc-tui/src/cli.rs:255
 msgid "Print this message or the help of the given subcommand(s)"
 msgstr ""
 
-#: ../../dhlrc-tui/src/cli.rs:255
+#: ../../dhlrc-tui/src/cli.rs:259
 msgid "Print help for the subcommand(s)"
 msgstr ""
 
@@ -2838,19 +2908,19 @@ msgstr ""
 msgid "{} file(s) could not be loaded"
 msgstr ""
 
-#: ../../dhlrc-tui/src/main.rs:59
+#: ../../dhlrc-tui/src/main.rs:61
 msgid "Could not open the configuration"
 msgstr ""
 
-#: ../../dhlrc-tui/src/main.rs:76
+#: ../../dhlrc-tui/src/main.rs:78
 msgid "The terminal UI could not run"
 msgstr ""
 
-#: ../../dhlrc-tui/src/main.rs:89
+#: ../../dhlrc-tui/src/main.rs:92
 msgid "Could not open the log file"
 msgstr ""
 
-#: ../../dhlrc-tui/src/main.rs:117
+#: ../../dhlrc-tui/src/main.rs:121
 msgid "The interactive UI needs a terminal; pick one of the commands above."
 msgstr ""
 
@@ -2874,7 +2944,7 @@ msgstr ""
 msgid "codec"
 msgstr ""
 
-#: ../../dhlrc-tui/src/modules.rs:74 ../../dhlrc-tui/src/ui/command.rs:1191
+#: ../../dhlrc-tui/src/modules.rs:74 ../../dhlrc-tui/src/ui/command.rs:1202
 msgid "regions"
 msgstr ""
 
@@ -2969,6 +3039,33 @@ msgstr ""
 #: ../../dhlrc-tui/src/render.rs:281
 msgid ""
 "the configuration was written by an older version; the defaults are used"
+msgstr ""
+
+#: ../../dhlrc-tui/src/update.rs:25
+msgid "Could not check for updates"
+msgstr ""
+
+#: ../../dhlrc-tui/src/update.rs:39
+#, rust-format
+msgid "Current: {}"
+msgstr ""
+
+#: ../../dhlrc-tui/src/update.rs:41
+#, rust-format
+msgid "Latest: {} ({})"
+msgstr ""
+
+#: ../../dhlrc-tui/src/update.rs:50
+#, rust-format
+msgid "A newer version is available: {}"
+msgstr ""
+
+#: ../../dhlrc-tui/src/update.rs:64
+msgid "release"
+msgstr ""
+
+#: ../../dhlrc-tui/src/update.rs:65
+msgid "commit"
 msgstr ""
 
 #: ../../nbt-component/src/lib.rs:74
@@ -3333,121 +3430,121 @@ msgstr ""
 msgid "Getting Palette."
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:460
+#: ../../dhlrc-tui/src/ui/command.rs:466
 msgid "Unclosed quote"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:469
+#: ../../dhlrc-tui/src/ui/command.rs:475
 msgid "Usage"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:479
+#: ../../dhlrc-tui/src/ui/command.rs:485
 msgid "No command"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:503
+#: ../../dhlrc-tui/src/ui/command.rs:509
 msgid "Unknown option"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:521 ../../dhlrc-tui/src/ui/command.rs:532
-#: ../../dhlrc-tui/src/ui/command.rs:542 ../../dhlrc-tui/src/ui/command.rs:886
+#: ../../dhlrc-tui/src/ui/command.rs:527 ../../dhlrc-tui/src/ui/command.rs:538
+#: ../../dhlrc-tui/src/ui/command.rs:548 ../../dhlrc-tui/src/ui/command.rs:896
 msgid "Region numbers start at 1"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:570 ../../dhlrc-tui/src/ui/command.rs:947
-#: ../../dhlrc-tui/src/ui/command.rs:1796
+#: ../../dhlrc-tui/src/ui/command.rs:580 ../../dhlrc-tui/src/ui/command.rs:957
+#: ../../dhlrc-tui/src/ui/command.rs:1807
 msgid "Unknown command"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:888 ../../dhlrc-tui/src/ui/command.rs:1765
+#: ../../dhlrc-tui/src/ui/command.rs:898 ../../dhlrc-tui/src/ui/command.rs:1776
 msgid "No such region"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:956
+#: ../../dhlrc-tui/src/ui/command.rs:966
 msgid "No such page"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:959
+#: ../../dhlrc-tui/src/ui/command.rs:969
 msgid "Page"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:964
+#: ../../dhlrc-tui/src/ui/command.rs:974
 msgid "This group has no settings"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:976
+#: ../../dhlrc-tui/src/ui/command.rs:986
 msgid "Selected"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:987 ../../dhlrc-tui/src/ui/command.rs:1198
-#: ../../dhlrc-tui/src/ui/command.rs:1756
+#: ../../dhlrc-tui/src/ui/command.rs:997 ../../dhlrc-tui/src/ui/command.rs:1209
+#: ../../dhlrc-tui/src/ui/command.rs:1767
 msgid "No such setting"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1003
+#: ../../dhlrc-tui/src/ui/command.rs:1014
 msgid "Goodbye"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1009 ../../dhlrc-tui/src/ui/mod.rs:1771
+#: ../../dhlrc-tui/src/ui/command.rs:1020 ../../dhlrc-tui/src/ui/mod.rs:1771
 msgid "Commands:"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1028
-#: ../../dhlrc-tui/src/ui/command.rs:1763
+#: ../../dhlrc-tui/src/ui/command.rs:1039
+#: ../../dhlrc-tui/src/ui/command.rs:1774
 msgid "No regions loaded"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1030
+#: ../../dhlrc-tui/src/ui/command.rs:1041
 msgid "Regions in memory:"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1057
+#: ../../dhlrc-tui/src/ui/command.rs:1068
 msgid "Extent"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1062
+#: ../../dhlrc-tui/src/ui/command.rs:1073
 msgid "blocks"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1068
-#: ../../dhlrc-tui/src/ui/command.rs:1072
+#: ../../dhlrc-tui/src/ui/command.rs:1079
+#: ../../dhlrc-tui/src/ui/command.rs:1083
 msgid "Blocks"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1073
+#: ../../dhlrc-tui/src/ui/command.rs:1084
 msgid "not counted (region too large)"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1085
+#: ../../dhlrc-tui/src/ui/command.rs:1096
 msgid "Closed regions"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1095
+#: ../../dhlrc-tui/src/ui/command.rs:1106
 msgid "Closed"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1103
+#: ../../dhlrc-tui/src/ui/command.rs:1114
 msgid "Not a file"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1122
-#: ../../dhlrc-tui/src/ui/command.rs:1147
+#: ../../dhlrc-tui/src/ui/command.rs:1133
+#: ../../dhlrc-tui/src/ui/command.rs:1158
 msgid "Could not load"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1182
-#: ../../dhlrc-tui/src/ui/command.rs:1190
+#: ../../dhlrc-tui/src/ui/command.rs:1193
+#: ../../dhlrc-tui/src/ui/command.rs:1201
 msgid "Loaded"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1210
-#: ../../dhlrc-tui/src/ui/command.rs:1214
-#: ../../dhlrc-tui/src/ui/command.rs:1219 ../../dhlrc-tui/src/ui/mod.rs:679
+#: ../../dhlrc-tui/src/ui/command.rs:1221
+#: ../../dhlrc-tui/src/ui/command.rs:1225
+#: ../../dhlrc-tui/src/ui/command.rs:1230 ../../dhlrc-tui/src/ui/mod.rs:679
 #: ../../dhlrc-tui/src/ui/mod.rs:1751
 msgid "Not a valid value"
 msgstr ""
 
-#: ../../dhlrc-tui/src/ui/command.rs:1228
+#: ../../dhlrc-tui/src/ui/command.rs:1239
 msgid "saved"
 msgstr ""
 

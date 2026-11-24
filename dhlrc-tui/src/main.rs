@@ -14,6 +14,7 @@
  * - the `loadtime` command, which measures real loads and predicts them from
  *   the measured history (`loadtime`),
  * - shell completion (`completions`),
+ * - the update check against GitHub (`update`, command `check-update`),
  * - the shared gettext setup (`i18n`).
  *
  * Running with no command on a terminal opens the interactive UI; without a
@@ -29,6 +30,7 @@ mod modules;
 mod region;
 mod render;
 mod ui;
+mod update;
 
 use cli::Command;
 use std::io::IsTerminal;
@@ -85,7 +87,8 @@ fn main() -> ExitCode {
 
     let cli = cli::parse();
     let level = log_level(&cli);
-    if let Err(error) = logfile::install(&dhlrc_core::Config::default().general.cache_dir(), level) {
+    if let Err(error) = logfile::install(&dhlrc_core::Config::default().general.cache_dir(), level)
+    {
         eprintln!("{}: {error}", i18n::gettext("Could not open the log file"));
     }
     dhlrc_core::log_info!("dhlrc-tui {} started", env!("DHLRC_BUILD_STAMP"));
@@ -100,6 +103,7 @@ fn main() -> ExitCode {
             }
         },
         Some(Command::Completions(args)) => completions::run(args),
+        Some(Command::CheckUpdate) => update::run(),
         Some(Command::Settings) => interactive(level),
         None => {
             if std::io::stdin().is_terminal() && std::io::stdout().is_terminal() {

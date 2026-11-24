@@ -79,6 +79,8 @@ set(TEMP_PROJECT_SOURCES
         configobjectitems.h
         dhaboutui.cpp
         dhaboutui.h
+        dhupdateui.cpp
+        dhupdateui.h
         version.cpp
         version.h
         pluginoptionsconfig.cpp

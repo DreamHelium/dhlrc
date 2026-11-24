@@ -45,7 +45,10 @@ Reader, Manage Region, Region Reader/Modifier, Settings, Program Directories,
 Notifications & Log. A click or Enter runs
 `openSidebarEntry()`; rows that group pages open a menu instead of a tab. The
 menu bar holds Config (the KDE colour-scheme menu) and Help (Help, Open Log
-Folder, About).
+Folder, Check for Updates, About). "Check for Updates" opens `DhUpdateUI`, which
+runs `DhCore::checkForUpdate ()` on the thread pool while the dialog is already
+visible, then names the local release tag or short commit, the newest release
+tag or commit, and links to its page.
 
 The static API is how pages are opened: `addWidgetToTab()`, `addKeyedTab()`,
 `keyedTab()`, `showTab()`, `setPageTitle()`, `closeTab()`,

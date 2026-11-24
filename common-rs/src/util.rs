@@ -4,17 +4,14 @@ use crate::i18n::i18n;
 use crate::my_error::MyError;
 use flate2::{Compress, Compression, FlushCompress, Status};
 use std::error::Error;
-use std::ffi::{CStr, CString, c_char, c_int, c_void};
+use std::ffi::{CStr, c_char, c_int, c_void};
 use std::ptr::null_mut;
 use std::time::Instant;
 use sysinfo::System;
 
-pub fn string_free(string: *mut c_char) {
-    if string.is_null() {
-        return;
-    }
-    drop(unsafe { CString::from_raw(string) });
-}
+/* Re-exported so the call sites that already import from `util` keep working;
+ * the implementations live in `ffi`, next to the other C-string helpers. */
+pub use crate::ffi::{string_free, string_to_ptr_fail_to_null};
 
 pub fn show_progress(
     progress_fn: ProgressFn,
@@ -46,14 +43,6 @@ pub fn finish_oom(system: &mut System, free_memory: u64) -> Result<(), MyError> 
         });
     }
     Ok(())
-}
-
-pub fn string_to_ptr_fail_to_null(string: &str) -> *mut c_char {
-    let str = CString::new(string);
-    match str {
-        Ok(real_str) => real_str.into_raw(),
-        Err(_err) => null_mut(),
-    }
 }
 
 pub fn cstr_to_str(string: *const c_char) -> Result<String, Box<dyn Error>> {

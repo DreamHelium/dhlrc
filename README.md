@@ -95,6 +95,8 @@ Windows ([MSYS2](https://www.msys2.org/) UCRT64):
 - A 3D preview that draws a region from its block models and textures, with
   turning, zooming and block picking.
 - Old-school GUI, with notification centre and log view.
+- Checks GitHub for updates (Help -> Check for Updates; `dhlrc-tui check-update`),
+  naming the local release tag or, for an untagged build, its commit.
 - Restores the previous session at start: the open tabs, the active tab, the
   window size and the sidebar width; regions that were loaded without an open
   tab are loaded again too (turn it off in Settings -> General).

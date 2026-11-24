@@ -17,6 +17,7 @@ same crate as an rlib. The crates underneath it are in
 | `material` | `material_json`: palette entries to items, via `handle_block` rules. |
 | `modules` | `Modules::load`: both module dirs, metadata, symbols, `region_estimate`. |
 | `download` | `Downloader`: manifest, index, objects, client jar; `Sink`, `Cancel`. |
+| `update` | `build`/`check`: the local tag or commit, and the newest GitHub release or commit. |
 | `notification` | `Level` and `Notification { event_id, level, title, text }`. |
 | `desktop` | Feature-gated: `present`/`present_all` through `notify-rust`. |
 | `log` | A sink (Rust or C) plus the `log_*!` macros; stderr fallback. |
@@ -69,7 +70,8 @@ must match the `#[repr(C)]` layouts in `ffi.rs`/`render.rs`.
 Categories: lifecycle/config/watch, modules and their symbols, load prediction,
 per-plugin options, the settings table (`setting_count`/`info`/`choice`/`get`/
 `set`/`summary`), resources and catalog, translations, material list and item
-icons, and blocking downloads (object, client jar, its path and state). The
+icons, blocking downloads (object, client jar, its path and state) and
+`dhlrc_core_check_update` (the newest GitHub release or commit). The
 settings table is the full list; `DhlrcConfigView` is the smaller snapshot used
 by `dhlrc_core_config_view`/`dhlrc_core_apply` — everything else is reached by
 key through `dhlrc_core_setting_get`/`set`. A new setting therefore does not
@@ -87,6 +89,21 @@ widen the view struct.
 - A `DhlrcScene` is not synchronised: build, draw, mutate and free it on one
   thread at a time; the progress callback runs on the builder thread, and the
   pixel buffer dies at the next draw or free.
+
+## Checking for updates
+
+`update::build ()` reads the `DHLRC_GIT_RELEASE` and `DHLRC_GIT_COMMIT*` values
+`build.rs` stamps from the checkout. A checkout whose `HEAD` carries a tag is a
+release build and is named by that tag; an untagged one is named by its short
+commit. A source archive without `.git/` stamps `unknown`.
+
+`update::check ()` asks GitHub for `releases/latest`. When a release exists its
+tag is the version to compare, and the compare API decides whether the local
+commit is behind it; a missing compare (a commit GitHub does not know) falls
+back to comparing tags. Only when the repository has no release at all does the
+check read `commits/main` and compare commit ids. The check blocks, so a
+frontend runs it on a worker; the C ABI exposes it as
+`dhlrc_core_check_update`.
 
 ## Notifications
 

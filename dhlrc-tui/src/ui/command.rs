@@ -106,6 +106,11 @@ pub const COMMAND_SPECS: &[CommandSpec] = &[
         summary: "Write the configuration to disk",
     },
     CommandSpec {
+        name: "update",
+        usage: "update",
+        summary: "Check GitHub for a newer release or commit",
+    },
+    CommandSpec {
         name: "quit",
         usage: "quit",
         summary: "Leave the program",
@@ -134,6 +139,7 @@ pub enum Parsed {
     Set(String, String),
     Reload,
     Save,
+    Update,
     Quit,
 }
 
@@ -562,6 +568,10 @@ pub fn parse_command(words: &[String]) -> Result<Parsed, String> {
         "save" => match args {
             [] => Ok(Parsed::Save),
             _ => Err(usage_error("save")),
+        },
+        "update" => match args {
+            [] => Ok(Parsed::Update),
+            _ => Err(usage_error("update")),
         },
         "quit" => match args {
             [] => Ok(Parsed::Quit),
@@ -998,6 +1008,7 @@ impl App {
                 self.save_result()?;
                 Ok(vec![gettext("Saved")])
             }
+            Parsed::Update => crate::update::report(),
             Parsed::Quit => {
                 self.quit = true;
                 Ok(vec![gettext("Goodbye")])

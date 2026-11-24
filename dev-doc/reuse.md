@@ -39,12 +39,14 @@ most general home that already exists rather than to your own translation unit:
 | logging                             | `dhlrc_core::log` macros and sink                                   |
 | load-time history / prediction      | `dhlrc_core::loadtime`                                              |
 | downloads                           | `dhlrc_core::download` (`Downloader`, tags, cancel)                 |
+| check for updates                   | `dhlrc_core::update` (`build`, `check`, `Build`, `Check`)            |
 | block catalogue / material list     | `dhlrc_core::catalog`, `dhlrc_core::material`                       |
 | resource files (jar, pack, store)   | `dhlrc_resource` (`ResourceSet`, `Identifier`, `cache`, `handle_block`) |
 | blockstates and baked geometry      | `dhlrc_model` (`blockstate`, `resolve`, `mesh`)                     |
 | rasterising and picking             | `dhlrc_render` (`Scene`, `Camera`, `Raster`, `Texture`)             |
 | region data                         | `region_rs::Region` is the only region type; C ABI in `src/region.h` |
-| plugin FFI kit                      | `common_rs::{config::ffi, i18n, util, region, estimate, helper_struct}` |
+| plugin FFI kit                      | `common_rs::{config::ffi, ffi, i18n, util, region, estimate, helper_struct}` |
+| free a string from C                 | `common_rs::ffi::string_free` (do not write `CString::from_raw` again) |
 | NBT tags and encoding names         | `zurinbt_common`                                                    |
 | gettext on Android                  | `gettext_shim` (excluded elsewhere)                                 |
 

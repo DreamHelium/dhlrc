@@ -147,6 +147,38 @@ DhCore::settings ()
   return result;
 }
 
+DhUpdateInfo
+DhCore::checkForUpdate ()
+{
+  DhUpdateInfo info;
+  char *current = nullptr;
+  char *latest = nullptr;
+  char *url = nullptr;
+  char *error = nullptr;
+  int kind = 0;
+  int available = 0;
+  const int result = dhlrc_core_check_update (
+      &current, &latest, &kind, &available, &url, &error);
+  if (result == 0)
+    {
+      info.ok = true;
+      info.current = QString::fromUtf8 (current ? current : "");
+      info.latest = QString::fromUtf8 (latest ? latest : "");
+      info.url = QString::fromUtf8 (url ? url : "");
+      info.kind = kind;
+      info.updateAvailable = available != 0;
+    }
+  else
+    {
+      info.error = QString::fromUtf8 (error ? error : "");
+    }
+  dhlrc_string_free (current);
+  dhlrc_string_free (latest);
+  dhlrc_string_free (url);
+  dhlrc_string_free (error);
+  return info;
+}
+
 QString
 DhCore::settingValue (const QString &key) const
 {

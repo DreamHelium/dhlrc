@@ -47,6 +47,10 @@ fn about_completions() -> String {
     gettext("Print a shell completion script")
 }
 
+fn about_check_update() -> String {
+    gettext("Check GitHub for a newer release, or for newer commits when there is no release")
+}
+
 fn help_region_dir() -> String {
     gettext(
         "Directory holding the region modules \
@@ -284,6 +288,8 @@ pub enum Command {
     LoadTime(LoadTimeArgs),
     #[command(about = about_completions())]
     Completions(CompletionsArgs),
+    #[command(about = about_check_update())]
+    CheckUpdate,
 }
 
 /// What `loadtime` measures or predicts.

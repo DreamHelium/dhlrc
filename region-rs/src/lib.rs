@@ -9,7 +9,7 @@ use common_rs::i18n::i18n;
 use common_rs::region::{Palette, Region};
 use common_rs::util::{cstr_to_str, string_to_ptr_fail_to_null};
 use std::collections::HashMap;
-use std::ffi::{CString, c_char};
+use std::ffi::c_char;
 use std::ops::IndexMut;
 use std::os::raw::c_int;
 use std::ptr::{self, null};
@@ -18,12 +18,12 @@ use sysinfo::System;
 use zuri_nbt::tag::{Compound, List};
 use zuri_nbt::{NBTRoot, NBTTag};
 
+/* The implementation lives in `common-rs`, beside the other helpers a C
+ * caller uses to own a string; this export keeps the symbol the C headers
+ * (`src/region.h`) declare. */
 #[unsafe(no_mangle)]
 pub extern "C" fn string_free(string: *mut c_char) {
-    if string.is_null() {
-        return;
-    }
-    drop(unsafe { CString::from_raw(string) });
+    common_rs::ffi::string_free(string);
 }
 
 #[unsafe(no_mangle)]
@@ -464,6 +464,7 @@ mod tests {
     use super::*;
     use crate::region_getter::{region_get_palette_property_len, region_get_palette_property_name};
     use common_rs::region::Palette;
+    use std::ffi::CString;
 
     /* An error message is handed out as a C string the caller owns. */
     fn take_message(message: *const c_char) -> Option<String> {

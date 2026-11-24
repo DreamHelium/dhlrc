@@ -46,6 +46,7 @@
 #include "configobjectitems.h"
 #include "dhaboutui.h"
 #include "dhdirectoryui.h"
+#include "dhupdateui.h"
 #include "notificationcenterui.h"
 #include "dhgameconfigui.h"
 #include "externalnbtreaderui.h"
@@ -685,13 +686,17 @@ MainWindow::MainWindow (QWidget *parent) : QMainWindow (parent)
   auto *helpMenu = new QMenu (_ ("&Help"));
   auto *aboutAction = new QAction (_ ("&About"), this);
   auto *helpAction = new QAction (_ ("&Help"), this);
+  auto *updateAction = new QAction (_ ("Check for &Updates..."), this);
   /* `help` is the cursor of a question-mark pointer, not an icon; the theme's
    * help article is `help-contents` (Breeze has it at 16 and 22, plus the
    * high-DPI variants). */
   helpAction->setIcon (QIcon::fromTheme ("help-contents"));
   aboutAction->setIcon (QIcon::fromTheme ("help-about"));
+  updateAction->setIcon (QIcon::fromTheme ("system-software-update"));
   connect (aboutAction, &QAction::triggered, this,
            [this] { DhAboutUI::showAbout (this); });
+  connect (updateAction, &QAction::triggered, this,
+           [this] { DhUpdateUI::checkForUpdates (this); });
   connect (helpAction, &QAction::triggered, this,
            [] { DhHelpUI::showHelp (QStringLiteral ("usage")); });
   /* Where the program's log files are written; the directory is opened in the
@@ -702,6 +707,7 @@ MainWindow::MainWindow (QWidget *parent) : QMainWindow (parent)
            [] { dh::log::openLogDirectory (); });
   helpMenu->addAction (helpAction);
   helpMenu->addAction (logFolderAction);
+  helpMenu->addAction (updateAction);
   helpMenu->addAction (aboutAction);
   menuBar ()->addMenu (helpMenu);
 

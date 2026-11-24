@@ -50,6 +50,22 @@ struct DhCoreNotification
   QString text;
 };
 
+/* The result of one "check for updates". `current` is the local release tag
+ * when `HEAD` was tagged, else its short commit; `latest` is the newest
+ * release tag, or the short id of the newest commit when there is no
+ * release. `ok` is false when the check could not be made, and `error` then
+ * says why. */
+struct DhUpdateInfo
+{
+  bool ok = false;
+  QString error;
+  QString current;
+  QString latest;
+  QString url;
+  int kind = 0; /* a DhlrcUpdateKind: release or commit */
+  bool updateAvailable = false;
+};
+
 /* Wraps the Rust core's C ABI: opens the configuration, watches it and hands
  * the values to the UI.
  *
@@ -85,6 +101,11 @@ public:
 
   /* Every setting, in the order the core lists them. Needs no instance. */
   [[nodiscard]] static QVector<SettingInfo> settings ();
+
+  /* Asks GitHub for the newest release (or commit, when there is no release)
+   * and compares it with this build. Blocking, so call it on a worker thread.
+   * Needs no instance. */
+  [[nodiscard]] static DhUpdateInfo checkForUpdate ();
 
   /* Reads one setting as text; empty when `key` is unknown. */
   [[nodiscard]] QString settingValue (const QString &key) const;

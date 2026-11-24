@@ -509,6 +509,26 @@ extern "C"
       DhlrcDownloadProgressFunc progress, DhlrcCancelFunc cancel,
       void *user_data, char **error);
 
+  /* How the newest remote revision is named. */
+  typedef enum
+  {
+    DHLRC_UPDATE_RELEASE = 0, /* a published release's tag */
+    DHLRC_UPDATE_COMMIT = 1,  /* an untagged commit's short id */
+  } DhlrcUpdateKind;
+
+  /* Asks GitHub for the newest release, or for the newest commit on `main`
+   * when the repository has no release, and compares it with this build. The
+   * build is named by its release tag when `HEAD` carries one, else by its
+   * short commit id. Blocking, so call it off the GUI thread.
+   *
+   * On success `current` and `latest` receive owned names, `url` the page to
+   * open, `kind` a DhlrcUpdateKind and `update_available` 1 when the remote
+   * revision is newer. Any out pointer may be NULL; free the strings with
+   * `dhlrc_string_free`. Returns 0, or -1 with an owned `*error`. */
+  int32_t dhlrc_core_check_update (char **current, char **latest, int32_t *kind,
+                                   int32_t *update_available, char **url,
+                                   char **error);
+
   /* Frees a `char *` the library returned for the caller to own. */
   void dhlrc_string_free (char *string);
 

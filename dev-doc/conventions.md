@@ -53,7 +53,9 @@ same commit. A commented-out block is not documentation — delete it.
   an error string (Rust); `qWarning ()` alone is not error handling.
 - C ABI: a borrowed `const char *` lives as long as its object, a caller-kept
   `char *` is freed with `dhlrc_string_free`; region objects use `region_free`.
-  Never mix the allocators.
+  Never mix the allocators. The single body of "free a Rust string from C" is
+  `common_rs::ffi::string_free`; exported symbols (`string_free`,
+  `dhlrc_string_free`) only forward to it.
 - Qt: use parent ownership, `deleteLater ()` across signal boundaries, and keep
   widget access on the GUI thread — workers report through signals.
 - Plugins are loaded by the core once and stay loaded; nothing frontend-side

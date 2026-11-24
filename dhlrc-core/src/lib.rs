@@ -26,6 +26,7 @@ pub mod notification;
 #[cfg(feature = "render")]
 pub mod render;
 pub mod schema;
+pub mod update;
 
 /// The core's build stamp (`%Y%m%d`, the date the build was configured on).
 /// The frontends show it beside their own stamp, so the `--version` output

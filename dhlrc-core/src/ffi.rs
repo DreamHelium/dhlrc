@@ -223,6 +223,47 @@ pub extern "C" fn dhlrc_core_version() -> *const c_char {
     concat!(env!("DHLRC_BUILD_STAMP"), "\0").as_ptr().cast()
 }
 
+/// Asks GitHub for the newest release, or the newest commit when the
+/// repository has no release, and compares it with this build.
+///
+/// Blocking (the frontend calls it on a worker). On success every non-NULL out
+/// pointer receives an owned string the caller frees with
+/// [`dhlrc_string_free`]; `kind` is one of the `DHLRC_UPDATE_*` values and
+/// `update_available` is 1 when the remote revision is newer. Returns 0, or -1
+/// with an owned `*error`.
+#[unsafe(no_mangle)]
+pub extern "C" fn dhlrc_core_check_update(
+    current: *mut *mut c_char,
+    latest: *mut *mut c_char,
+    kind: *mut i32,
+    update_available: *mut i32,
+    url: *mut *mut c_char,
+    error: *mut *mut c_char,
+) -> i32 {
+    match crate::update::check() {
+        Ok(check) => {
+            set_owned(current, check.build.version());
+            set_owned(latest, &check.remote.version);
+            set_owned(url, &check.remote.url);
+            if !kind.is_null() {
+                let value = match check.remote.kind {
+                    crate::update::Kind::Release => 0,
+                    crate::update::Kind::Commit => 1,
+                };
+                unsafe { *kind = value };
+            }
+            if !update_available.is_null() {
+                unsafe { *update_available = i32::from(check.update_available) };
+            }
+            0
+        }
+        Err(error_text) => {
+            set_error(error, &error_text.to_string());
+            -1
+        }
+    }
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn dhlrc_core_open(
     config_dir: *const c_char,
@@ -469,12 +510,12 @@ pub extern "C" fn dhlrc_config_view_free(view: *mut DhlrcConfigView) {
     drop(unsafe { Box::from_raw(view as *mut ConfigViewData) });
 }
 
+/* One implementation of "free a Rust `CString` handed to C" lives in
+ * `common-rs`; only the exported name is the core's own, so the header and the
+ * ABI stay unchanged. */
 #[unsafe(no_mangle)]
 pub extern "C" fn dhlrc_string_free(string: *mut c_char) {
-    if string.is_null() {
-        return;
-    }
-    drop(unsafe { CString::from_raw(string) });
+    common_rs::ffi::string_free(string);
 }
 
 #[unsafe(no_mangle)]
@@ -1932,6 +1973,17 @@ fn set_error(error: *mut *mut c_char, message: &str) {
     }
     let message = CString::new(message).unwrap_or_default();
     unsafe { *error = message.into_raw() };
+}
+
+/// Writes one owned string to an optional out pointer; a NULL pointer is
+/// simply ignored, so a caller that wants only some of the values can pass
+/// null for the rest.
+fn set_owned(out: *mut *mut c_char, value: &str) {
+    if out.is_null() {
+        return;
+    }
+    let value = CString::new(value).unwrap_or_default();
+    unsafe { *out = value.into_raw() };
 }
 
 /// The paths for `config_dir`, or the default location when it is NULL/empty.

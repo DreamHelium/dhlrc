@@ -44,13 +44,19 @@ pipeline, shading and costs are in [Rendering](render.md).
 
 ## common-rs (rlib)
 
-`config` (the `*_config_*` ABI, `ConfigObject`, `ConfigItem`), `i18n` (an
-identity `const fn` that marks a message for `xgettext`), `region` (`Region`,
-`Palette`, `BlockEntity`, `BaseData` — what `region-rs` hands back), `util`
-(`string_free`, `string_to_ptr_fail_to_null`, compression, progress), `estimate`
-(`DhlrcEstimate`, `estimate_region_file`), `helper_struct` (`HelperStruct`:
-progress/cancel/OOM) and `my_error`. The core uses `estimate`; a frontend-only
-helper stays in that frontend.
+`config` (the `*_config_*` ABI, `ConfigObject`, `ConfigItem`), `ffi` (the
+C-string ownership helpers: `string_free`, `string_to_ptr_fail_to_null`),
+`i18n` (an identity `const fn` that marks a message for `xgettext`), `region`
+(`Region`, `Palette`, `BlockEntity`, `BaseData` — what `region-rs` hands back),
+`util` (compression, progress, and re-exports of `ffi`'s two helpers),
+`estimate` (`DhlrcEstimate`, `estimate_region_file`), `helper_struct`
+(`HelperStruct`: progress/cancel/OOM) and `my_error`. The core uses `estimate`;
+a frontend-only helper stays in that frontend.
+
+`ffi` is the single implementation of "a Rust `CString` crosses to C and comes
+back". The exported symbols stay where their C headers are — `string_free` in
+`libregion_rs`, `dhlrc_string_free` in `libdhlrc_core` — and those wrappers only
+forward here. Add a new shared ownership helper to `ffi`, not to another crate.
 
 ## region-rs (cdylib)
 

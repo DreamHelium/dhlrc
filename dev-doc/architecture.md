@@ -26,7 +26,7 @@ setup. See [Build and test](build.md).
 - **Frontend (Qt)** — `src/`: windows, tabs, dialogs, jobs, settings UI.
 - **Terminal** — `dhlrc-tui/`: commands plus an interactive settings/modules UI.
 - **Core** — `dhlrc-core/`: config, schema, plugin host, notifications, logging,
-  download, estimates, render ABI.
+  download, update check, estimates, render ABI.
 - **Resources** — `dhlrc-resource/`: packs, client jar, asset store (id → bytes).
 - **Geometry** — `dhlrc-model/`: blockstates → models → baked quads.
 - **Rasteriser** — `dhlrc-render/`: quads + textures → pixels, picking.

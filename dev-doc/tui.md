@@ -16,11 +16,16 @@ variant to its module.
 | `render` | Loads a structure file through `region.rs` and writes a PNG. |
 | `load-time` | Measures loads into the history or predicts from it (see README). |
 | `completions` | Generates/installs a shell completion script from the clap command. |
+| `check-update` | Asks GitHub for the newest release (else commit) and compares it with this build. |
 
 `--region-dir`/`--load-dir`/`--region-lib` locate the modules; `render` adds the
 resource and camera options (see the README).
 
-## `src/ui/`
+## The interactive `:` line also has `update`, which prints the same result in the
+console transcript. Both call `update::report ()`, so the command and the page
+agree on the wording.
+
+`src/ui/`
 
 `term.rs` is the only terminal I/O: raw mode, alternate screen, hidden cursor,
 mouse capture, the event loop and painting a `Screen`. `mod.rs` is the page model

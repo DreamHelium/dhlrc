@@ -175,6 +175,23 @@ name their basis (`measured before`, `from earlier loads of this format`, `from
 earlier loads of other formats`, or `no history`), so a guess is never mistaken
 for a measurement.
 
+### `check-update`
+
+Asks GitHub for the newest published release and compares it with this build.
+A build whose `HEAD` carries a tag is named by that tag; any other build is
+named by its short commit. When the repository has no release at all, the check
+falls back to the newest commit on `main` and compares commit ids.
+
+```console
+$ dhlrc-tui check-update
+Current: e50432e
+Latest: 20261017 (release)
+You are using the latest version.
+```
+
+The same report is available from the interactive page as `:update`. The Qt
+frontend has it under `Help -> Check for Updates...`.
+
 ### `completions`
 
 Installs a completion script into the directory the shell loads completions

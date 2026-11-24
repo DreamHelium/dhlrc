@@ -296,7 +296,9 @@ unsafe fn take_cstring(pointer: *const c_char) -> Option<String> {
     let value = unsafe { CStr::from_ptr(pointer) }
         .to_string_lossy()
         .into_owned();
-    drop(unsafe { CString::from_raw(pointer as *mut c_char) });
+    /* The single "free a C string a Rust library handed out" helper; see
+     * `common_rs::ffi`. */
+    common_rs::ffi::string_free(pointer as *mut c_char);
     Some(value)
 }
 
