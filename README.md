@@ -27,6 +27,10 @@ LLMs to help development. Don't worry, the GUI part is still fully tested manual
 older versions (although many changes were made between releases 0.3.6 and 20260820, you might need to test
 the commits to choose a usable version) which were written manually.
 
+Starting from date 20261201 (or even earlier) a new branch original_rebranch was created, this branch is mainly
+the forked branch of the old C branch. And this branch will not accept the pull request from LLMs, and will
+be written by hand.
+
 ## Temporary Problem in this Commit (Manually Report)
 
 - Setting migration problem.
