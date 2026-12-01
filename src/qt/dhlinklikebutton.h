@@ -5,17 +5,17 @@
 
 class DhLinkLikeButton : public QPushButton
 {
-    Q_OBJECT
-  public:
-    explicit DhLinkLikeButton (QWidget *parent = nullptr);
+  Q_OBJECT
+public:
+  explicit DhLinkLikeButton (QWidget *parent = nullptr);
 
-  private:
-    bool inited = false;
-    QString o_styleSheet;
+private:
+  bool inited = false;
+  QString o_styleSheet;
 
-  protected:
-    void enterEvent (QEnterEvent *event);
-    void leaveEvent (QEvent *event);
+protected:
+  void enterEvent (QEnterEvent *event);
+  void leaveEvent (QEvent *event);
 };
 
 #endif // DHLRC_DHLINKLIKEBUTTON_H

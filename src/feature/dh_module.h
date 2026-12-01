@@ -7,11 +7,11 @@ G_BEGIN_DECLS
 
 typedef struct DhModule
 {
-    GModule *module;
-    char *module_name;
-    char *module_type;
-    char *module_description;
-    GPtrArray *module_functions;
+  GModule *module;
+  char *module_name;
+  char *module_type;
+  char *module_description;
+  GPtrArray *module_functions;
 } DhModule;
 
 void dh_search_module (const char *prpath);

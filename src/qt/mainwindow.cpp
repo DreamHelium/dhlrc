@@ -12,6 +12,7 @@
 #include "generalchoosedialog.h"
 #include "glib.h"
 #include "manage.h"
+#include "scriptui.h"
 #include "settings.h"
 #include "ui_mainwindow.h"
 #include "utility.h"
@@ -22,11 +23,6 @@
 #include <KStyleManager>
 #include <QFileDialog>
 #include <generalchooseui.h>
-G_BEGIN_DECLS
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
-G_END_DECLS
 #include <qdialog.h>
 #include <qevent.h>
 #include <qinputdialog.h>
@@ -125,59 +121,57 @@ MainWindow::initSignalSlots ()
                     &MainWindow::showabout);
   QObject::connect (ui->mrBtn_2, &QPushButton::clicked, this,
                     &MainWindow::mrBtn_2_clicked);
-  QObject::connect (ui->scriptBtn, &QPushButton::clicked, this, [&] {
-    auto filename = QFileDialog::getOpenFileName (
-        this, _ ("Load File"), nullptr, _ ("Lua Script File (*.lua)"));
-    if (filename.isEmpty ())
-      {
-        QMessageBox::warning (this, _ ("Error!"), _ ("No file selected."));
-        return;
-      }
-    lua_State *L = luaL_newstate ();
-    luaL_openlibs (L);
-    dhlrc_script_load_functions (L);
-    luaL_dofile (L, filename.toUtf8 ());
-    lua_close (L);
-  });
-  connect (ui->configBtn, &QPushButton::clicked, this, [&] {
-    if (dialog)
-      dialog->show ();
-    else
-      {
-        dialog = new KPageDialog (this);
-        auto general = new DhGeneralConfigUI ();
-        auto game = new DhGameConfigUI ();
-        dialog->addPage (general, i18n ("General"));
-        dialog->addPage (game, i18n ("Game"));
-        auto okBtn = dialog->button (QDialogButtonBox::Ok);
-        connect (okBtn, &QPushButton::clicked, general,
-                 &DhGeneralConfigUI::changeSettings);
-        connect (okBtn, &QPushButton::clicked, game,
-                 &DhGameConfigUI::changeSettings);
-        dialog->show ();
-      }
-  });
-  connect (ui->debugBtn, &QPushButton::clicked, [&] {
-    auto allList = dh_info_get_all_uuid (DH_TYPE_REGION);
-    auto region_1 = (Region *)dh_info_get_data (DH_TYPE_REGION, (*allList)[0]);
-    auto region_2 = (Region *)dh_info_get_data (DH_TYPE_REGION, (*allList)[1]);
-    bool dif = false;
-    int i = 0;
-    if (region_1->block_array_len == region_2->block_array_len)
-      for (; i < region_1->block_array_len; i++)
-        {
-          if (region_1->block_array[i] != region_2->block_array[i])
-            {
-              g_message ("%64lb", region_1->block_array[i]);
-              g_message ("%64lb", region_2->block_array[i]);
-              dif = true;
-            }
-        }
-    else
-      dif = true;
-    g_message ("%d %d %d %d", dif, i, region_1->block_array_len,
-               region_2->block_array_len);
-  });
+  QObject::connect (ui->scriptBtn, &QPushButton::clicked, this,
+                    [&]
+                      {
+                        auto sui = new ScriptUI ();
+                        sui->show ();
+                      });
+  connect (ui->configBtn, &QPushButton::clicked, this,
+           [&]
+             {
+               if (dialog)
+                 dialog->show ();
+               else
+                 {
+                   dialog = new KPageDialog (this);
+                   auto general = new DhGeneralConfigUI ();
+                   auto game = new DhGameConfigUI ();
+                   dialog->addPage (general, i18n ("General"));
+                   dialog->addPage (game, i18n ("Game"));
+                   auto okBtn = dialog->button (QDialogButtonBox::Ok);
+                   connect (okBtn, &QPushButton::clicked, general,
+                            &DhGeneralConfigUI::changeSettings);
+                   connect (okBtn, &QPushButton::clicked, game,
+                            &DhGameConfigUI::changeSettings);
+                   dialog->show ();
+                 }
+             });
+  connect (ui->debugBtn, &QPushButton::clicked,
+           [&]
+             {
+               auto allList = dh_info_get_all_uuid (DH_TYPE_REGION);
+               auto region_1 = (Region *)dh_info_get_data (DH_TYPE_REGION,
+                                                           (*allList)[0]);
+               auto region_2 = (Region *)dh_info_get_data (DH_TYPE_REGION,
+                                                           (*allList)[1]);
+               bool dif = false;
+               int i = 0;
+               if (region_1->block_array_len == region_2->block_array_len)
+                 for (; i < region_1->block_array_len; i++)
+                   {
+                     if (region_1->block_array[i] != region_2->block_array[i])
+                       {
+                         g_message ("%64lb", region_1->block_array[i]);
+                         g_message ("%64lb", region_2->block_array[i]);
+                         dif = true;
+                       }
+                   }
+               else
+                 dif = true;
+               g_message ("%d %d %d %d", dif, i, region_1->block_array_len,
+                          region_2->block_array_len);
+             });
 }
 
 void
@@ -289,7 +283,8 @@ MainWindow::mrBtn_2_clicked ()
 void
 MainWindow::showabout ()
 {
-  QString str = _ ("Version: ") + QString::number (DHLRC_COMPILE_DATE);
+  QString str = _ ("Version: ") + QString::number (DHLRC_COMPILE_DATE)
+                + QString ("_c_rebranch");
   QMessageBox::about (this, _ ("About Litematica Reader"), str);
 }
 

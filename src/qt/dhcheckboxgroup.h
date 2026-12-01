@@ -8,13 +8,13 @@
 
 class DhCheckBoxGroup : public QWidget
 {
-    Q_OBJECT
-  public:
-    explicit DhCheckBoxGroup (QWidget *parent = nullptr);
-    ~DhCheckBoxGroup ();
-    QLabel *label;
-    QCheckBox *checkBox;
-    void setLabel (const QString &str);
+  Q_OBJECT
+public:
+  explicit DhCheckBoxGroup (QWidget *parent = nullptr);
+  ~DhCheckBoxGroup ();
+  QLabel *label;
+  QCheckBox *checkBox;
+  void setLabel (const QString &str);
 };
 
 #endif // DHLRC_DHCHECKBOXGROUP_H

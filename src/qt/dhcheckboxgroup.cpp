@@ -2,11 +2,11 @@
 
 DhCheckBoxGroup::DhCheckBoxGroup (QWidget *parent) : QWidget (parent)
 {
-    QHBoxLayout *layout = new QHBoxLayout (this);
-    label = new QLabel (this);
-    checkBox = new QCheckBox (this);
-    layout->addWidget (label);
-    layout->addWidget (checkBox);
+  QHBoxLayout *layout = new QHBoxLayout (this);
+  label = new QLabel (this);
+  checkBox = new QCheckBox (this);
+  layout->addWidget (label);
+  layout->addWidget (checkBox);
 }
 
 DhCheckBoxGroup::~DhCheckBoxGroup () {}
@@ -14,5 +14,5 @@ DhCheckBoxGroup::~DhCheckBoxGroup () {}
 void
 DhCheckBoxGroup::setLabel (const QString &str)
 {
-    label->setText (str);
+  label->setText (str);
 }

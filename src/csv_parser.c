@@ -17,20 +17,21 @@
 
 #include "csv_parser.h"
 
-DhCsvArray* dh_csv_parse(const char* data)
+DhCsvArray *
+dh_csv_parse (const char *data)
 {
-    char** split_line = g_strsplit(data, "\n", -1);
-    char** sld = split_line;
-    
-    DhCsvArray* ret = g_ptr_array_new_with_free_func(g_strfreev);
-    for( ; *sld ; sld++)
+  char **split_line = g_strsplit (data, "\n", -1);
+  char **sld = split_line;
+
+  DhCsvArray *ret = g_ptr_array_new_with_free_func (g_strfreev);
+  for (; *sld; sld++)
     {
-        if(**sld != 0)
+      if (**sld != 0)
         {
-            char** val = g_strsplit(*sld, ",", -1);
-            g_ptr_array_add(ret, val);
+          char **val = g_strsplit (*sld, ",", -1);
+          g_ptr_array_add (ret, val);
         }
     }
-    g_strfreev(split_line);
-    return ret;
+  g_strfreev (split_line);
+  return ret;
 }

@@ -21,17 +21,17 @@
 cJSON *
 dhlrc_file_to_json (const char *pos)
 {
-    gsize size;
-    char *data = dh_read_file (pos, &size);
-    if (data)
-        {
-            cJSON *json_data = cJSON_ParseWithLength (data, size);
-            free (data);
-            if (json_data)
-                return json_data;
-            else
-                return NULL;
-        }
-    else
+  gsize size;
+  char *data = dh_read_file (pos, &size);
+  if (data)
+    {
+      cJSON *json_data = cJSON_ParseWithLength (data, size);
+      free (data);
+      if (json_data)
+        return json_data;
+      else
         return NULL;
+    }
+  else
+    return NULL;
 }

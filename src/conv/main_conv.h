@@ -15,7 +15,9 @@ extern "C"
 {
 #endif
 
+#ifndef DHLRC_CONV_CLI_NOT_BUILT
   extern int start_point (int argc, char **argv, const char *prpath);
+#endif
   extern void *nbt_instance_ptr_new_from_region (Region *region,
                                                  gboolean temp_root);
   extern void *lite_instance_ptr_new_from_region (Region *region,

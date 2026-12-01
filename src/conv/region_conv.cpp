@@ -39,21 +39,22 @@ blocks_nbt_instance_new (Region *region, gboolean ignore_air,
                          DhProgressFullSet set_func, void *main_klass,
                          GCancellable *cancellable)
 {
-  auto size_change = [region] (int &x, int &y, int &z) {
-    if (x < region->region_size->x - 1)
-      x++;
-    else if (z < region->region_size->z - 1)
-      {
-        x = 0;
-        z++;
-      }
-    else if (y < region->region_size->y - 1)
-      {
-        x = 0;
-        z = 0;
-        y++;
-      }
-  };
+  auto size_change = [region] (int &x, int &y, int &z)
+    {
+      if (x < region->region_size->x - 1)
+        x++;
+      else if (z < region->region_size->z - 1)
+        {
+          x = 0;
+          z++;
+        }
+      else if (y < region->region_size->y - 1)
+        {
+          x = 0;
+          z = 0;
+          y++;
+        }
+    };
 
   int len = region->region_size->x * region->region_size->y
             * region->region_size->z;

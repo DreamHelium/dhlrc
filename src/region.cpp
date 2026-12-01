@@ -560,12 +560,13 @@ get_block_array_from_nbt_instance (const DhNbtInstance &instance,
     int palette;
   } tempStruct;
 
-  auto cmp = [] (const tempStruct &a, const tempStruct &b) {
-    /* a's index is less than b. */
-    if (a.index < b.index)
-      return true;
-    return false;
-  };
+  auto cmp = [] (const tempStruct &a, const tempStruct &b)
+    {
+      /* a's index is less than b. */
+      if (a.index < b.index)
+        return true;
+      return false;
+    };
   DhNbtInstance nbt_instance (instance);
   nbt_instance.child ("blocks");
   nbt_instance.child ();
@@ -981,13 +982,13 @@ region_new_from_nbt_node (NbtNode *root, DhProgressFullSet func,
 {
   DhNbtInstance instance (root, true);
   return region_new_from_nbt_instance_ptr_full (&instance, func, main_klass,
-                                           cancellable);
+                                                cancellable);
 }
 
 gboolean
 region_node_is_new_schem (const NbtNode *root)
 {
-  const char* key = nbt_node_get_key (root);
+  const char *key = nbt_node_get_key (root);
   if (key && g_str_equal (key, "Schematic"))
     return TRUE;
   return FALSE;

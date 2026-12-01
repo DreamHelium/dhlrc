@@ -13,7 +13,7 @@
 
 extern "C"
 {
-
+#ifndef DHLRC_CONV_CLI_NOT_BUILT
   enum format
   {
     DH_NBT,
@@ -551,6 +551,8 @@ extern "C"
     return 0;
   }
 
+#endif
+
   extern void
   init (DhModule *module)
   {
@@ -558,7 +560,11 @@ extern "C"
     module->module_type = g_strdup ("custom");
     module->module_description = g_strdup ("Convertion Module");
     module->module_functions = g_ptr_array_new ();
+#ifndef DHLRC_CONV_CLI_NOT_BUILT
     g_ptr_array_add (module->module_functions, (gpointer)start_point);
+#else
+    g_ptr_array_add (module->module_functions, nullptr);
+#endif
     g_ptr_array_add (module->module_functions,
                      (gpointer)nbt_instance_ptr_new_from_region);
     g_ptr_array_add (module->module_functions,

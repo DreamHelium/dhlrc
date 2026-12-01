@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dhlrc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-20 17:26+0800\n"
+"POT-Creation-Date: 2026-12-01 16:42+0800\n"
 "PO-Revision-Date: 2024-11-30 07:00+0800\n"
 "Last-Translator: dream_he <48383878+DreamHelium@users.noreply.github.com>\n"
 "Language-Team: Chinese <kde-i18n-doc@kde.org>\n"
@@ -22,7 +22,7 @@ msgstr ""
 "X-Language: zh_CN\n"
 "X-Source-Language: _CN\n"
 
-#: ../../src/dhlrc_list.c:323
+#: ../../src/dhlrc_list.c:369
 #, c-format
 msgid "Combined %d items to the new item list."
 msgstr "合并了%d物品至新的物品列表。"
@@ -37,16 +37,16 @@ msgstr "dhlrc - 处理Minecraft投影文件或其他结构文件的程序。\n"
 msgid "Modules:\n"
 msgstr "模组：\n"
 
-#: ../../src/main.c:164
+#: ../../src/main.c:161
 #, c-format
 msgid "Unrecognized options "
 msgstr "无法识别的选项 "
 
-#: ../../src/main.c:189 ../../src/main.c:198
+#: ../../src/main.c:186 ../../src/main.c:195
 msgid "No GUI Module!"
 msgstr "没有GUI模块！"
 
-#: ../../src/main.c:201
+#: ../../src/main.c:198
 msgid "CLI interface is not supported yet!"
 msgstr ""
 
@@ -145,15 +145,15 @@ msgstr "创建时间：%6，修改时间：%7，作者：%8，名字：%9"
 msgid "Description: %10"
 msgstr "描述：%10"
 
-#: ../../src/qt/blockshowui.cpp:96
+#: ../../src/qt/blockshowui.cpp:101
 msgid "Loading"
 msgstr ""
 
-#: ../../src/qt/blockshowui.cpp:96 ../../src/qt/generalchoosedialog.cpp:63
+#: ../../src/qt/blockshowui.cpp:101 ../../src/qt/generalchoosedialog.cpp:64
 msgid "Cancel"
 msgstr ""
 
-#: ../../src/qt/blockshowui.cpp:105
+#: ../../src/qt/blockshowui.cpp:111
 msgid ""
 "Block name: %1\n"
 "Palette: \n"
@@ -168,7 +168,7 @@ msgstr "加载中……"
 msgid "All"
 msgstr "全选"
 
-#: ../../src/qt/generalchoosedialog.cpp:62
+#: ../../src/qt/generalchoosedialog.cpp:63
 msgid "OK"
 msgstr "确定"
 
@@ -237,7 +237,7 @@ msgstr "将NBT文件传递到NBT节点树上。"
 msgid "Loading file(s) to Region(s)."
 msgstr "加载文件至Region。"
 
-#: ../../src/qt/loadregionui.cpp:53 ../../src/qt/saveregionui.cpp:14
+#: ../../src/qt/loadregionui.cpp:53 ../../src/qt/saveregionui.cpp:17
 msgid "The following files are not added:\n"
 msgstr "以下文件将不会被添加：\n"
 
@@ -286,48 +286,36 @@ msgstr "确定(&O)"
 msgid "&Close"
 msgstr "关闭(&C)"
 
-#: ../../src/qt/mainwindow.cpp:39
+#: ../../src/qt/mainwindow.cpp:35
 msgid ""
 "Region is locked! It might not be the writer lock! Please try to close the "
 "window that's using the Region."
 msgstr "Region被锁定！可能不是写锁！请尝试关闭正在使用此Region的窗口。"
 
-#: ../../src/qt/mainwindow.cpp:130
-msgid "Load File"
-msgstr ""
-
-#: ../../src/qt/mainwindow.cpp:130
-msgid "Lua Script File (*.lua)"
-msgstr "Lua脚本文件(*.lua)"
-
-#: ../../src/qt/mainwindow.cpp:133 ../../src/qt/mainwindow.cpp:248
-#: ../../src/qt/mainwindow.cpp:252 ../../src/qt/mainwindow.cpp:281
-#: ../../src/qt/mainwindow.cpp:285 ../../src/qt/manage.cpp:33
-#: ../../src/qt/utility.cpp:90 ../../src/qt/nbt-reader/nbtreaderui.cpp:177
-msgid "Error!"
-msgstr "错误！"
-
-#: ../../src/qt/mainwindow.cpp:133
-msgid "No file selected."
-msgstr ""
-
-#: ../../src/qt/mainwindow.cpp:150
+#: ../../src/qt/mainwindow.cpp:140
 msgid "General"
 msgstr "概况"
 
-#: ../../src/qt/mainwindow.cpp:151
+#: ../../src/qt/mainwindow.cpp:141
 msgid "Game"
 msgstr "游戏"
 
-#: ../../src/qt/mainwindow.cpp:253 ../../src/qt/mainwindow.cpp:286
+#: ../../src/qt/mainwindow.cpp:242 ../../src/qt/mainwindow.cpp:246
+#: ../../src/qt/mainwindow.cpp:275 ../../src/qt/mainwindow.cpp:279
+#: ../../src/qt/manage.cpp:33 ../../src/qt/scriptui.cpp:29
+#: ../../src/qt/utility.cpp:92 ../../src/qt/nbt-reader/nbtreaderui.cpp:176
+msgid "Error!"
+msgstr "错误！"
+
+#: ../../src/qt/mainwindow.cpp:247 ../../src/qt/mainwindow.cpp:280
 msgid "No Region or no Region selected!"
 msgstr "没有Region或没有Region选中！"
 
-#: ../../src/qt/mainwindow.cpp:292
+#: ../../src/qt/mainwindow.cpp:286
 msgid "Version: "
 msgstr "版本： "
 
-#: ../../src/qt/mainwindow.cpp:293
+#: ../../src/qt/mainwindow.cpp:288
 msgid "About Litematica Reader"
 msgstr "关于投影文件阅读器"
 
@@ -404,27 +392,27 @@ msgstr ""
 msgid "Please enter a block name. (id name please)"
 msgstr ""
 
-#: ../../src/qt/paletteaddui.cpp:25
+#: ../../src/qt/paletteaddui.cpp:28
 msgid "Enter Name"
 msgstr ""
 
-#: ../../src/qt/paletteaddui.cpp:26
+#: ../../src/qt/paletteaddui.cpp:29
 msgid "Please enter a name."
 msgstr ""
 
-#: ../../src/qt/paletteaddui.cpp:27
+#: ../../src/qt/paletteaddui.cpp:30
 msgid "Enter Data"
 msgstr ""
 
-#: ../../src/qt/paletteaddui.cpp:28
+#: ../../src/qt/paletteaddui.cpp:31
 msgid "Please enter a data."
 msgstr ""
 
-#: ../../src/qt/paletteaddui.cpp:68 rc.cpp:249
+#: ../../src/qt/paletteaddui.cpp:71 rc.cpp:249
 msgid "Name"
 msgstr "名称"
 
-#: ../../src/qt/paletteaddui.cpp:68
+#: ../../src/qt/paletteaddui.cpp:71
 msgid "Data"
 msgstr ""
 
@@ -432,48 +420,64 @@ msgstr ""
 msgid "Invalid!"
 msgstr ""
 
-#: ../../src/qt/utility.cpp:72
+#: ../../src/qt/scriptui.cpp:16
+msgid "Execute Script"
+msgstr ""
+
+#: ../../src/qt/scriptui.cpp:25
+msgid "Load File"
+msgstr ""
+
+#: ../../src/qt/scriptui.cpp:26
+msgid "Lua Script File (*.lua)"
+msgstr "Lua脚本文件(*.lua)"
+
+#: ../../src/qt/scriptui.cpp:29
+msgid "No file selected."
+msgstr ""
+
+#: ../../src/qt/utility.cpp:73
 msgid "The task is cancelled."
 msgstr "任务被取消。"
 
-#: ../../src/qt/utility.cpp:76
+#: ../../src/qt/utility.cpp:77
 #, c-format
 msgid "Invalid file: %s."
 msgstr ""
 
-#: ../../src/qt/utility.cpp:95
+#: ../../src/qt/utility.cpp:98
 msgid "Loading %1"
 msgstr ""
 
-#: ../../src/qt/utility.cpp:103
+#: ../../src/qt/utility.cpp:106
 msgid "Enter Description"
 msgstr ""
 
-#: ../../src/qt/utility.cpp:104
+#: ../../src/qt/utility.cpp:107
 msgid "Enter description for the NBT file."
 msgstr ""
 
-#: ../../src/qt/utility.cpp:107
+#: ../../src/qt/utility.cpp:110
 msgid "No Description Entered!"
 msgstr "没有输入的描述！"
 
-#: ../../src/qt/utility.cpp:108
+#: ../../src/qt/utility.cpp:111
 msgid "No description entered! Will not add the NBT file!"
 msgstr ""
 
-#: ../../src/region.cpp:352 ../../src/region.cpp:623
+#: ../../src/region.cpp:352 ../../src/region.cpp:624
 msgid "Parsing blocks."
 msgstr "传输方块中。"
 
-#: ../../src/region.cpp:607
+#: ../../src/region.cpp:608
 msgid "Sorting"
 msgstr "整理中"
 
-#: ../../src/qt/nbt-reader/nbtreaderui.cpp:177
+#: ../../src/qt/nbt-reader/nbtreaderui.cpp:176
 msgid "No NBT selected!"
 msgstr "没有NBT被选中！"
 
-#: ../../src/qt/nbt-reader/nbtreaderui.cpp:294
+#: ../../src/qt/nbt-reader/nbtreaderui.cpp:292
 msgid " "
 msgstr ""
 

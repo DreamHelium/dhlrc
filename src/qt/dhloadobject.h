@@ -12,26 +12,26 @@ typedef void (*DhProgressFullSet) (void *, int, const char *);
 
 class DhLoadObject : public QObject
 {
-    Q_OBJECT
-  public:
-    explicit DhLoadObject (GTaskThreadFunc threadFunc,
-                           GAsyncReadyCallback readyCallback, void *taskData,
-                           GFreeFunc freeFunc, QObject *parent = nullptr);
-    ~DhLoadObject () override;
-    void load (const QString &label);
-    static void getSetFuncFull (void *, int, const char *);
+  Q_OBJECT
+public:
+  explicit DhLoadObject (GTaskThreadFunc threadFunc,
+                         GAsyncReadyCallback readyCallback, void *taskData,
+                         GFreeFunc freeFunc, QObject *parent = nullptr);
+  ~DhLoadObject () override;
+  void load (const QString &label);
+  static void getSetFuncFull (void *, int, const char *);
 
-  private:
-    GCancellable *cancellable;
-    QProgressDialog *progressDialog;
-    GTaskThreadFunc threadFunc;
-    GAsyncReadyCallback readyCallback;
-    void *data;
-    GFreeFunc freeFunc;
+private:
+  GCancellable *cancellable;
+  QProgressDialog *progressDialog;
+  GTaskThreadFunc threadFunc;
+  GAsyncReadyCallback readyCallback;
+  void *data;
+  GFreeFunc freeFunc;
 
-  Q_SIGNALS:
-    void progress (int);
-    void resetLabelText (const QString &);
+Q_SIGNALS:
+  void progress (int);
+  void resetLabelText (const QString &);
 };
 
 #endif // DHLRC_DHLOADOBJECT_H

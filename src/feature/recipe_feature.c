@@ -24,82 +24,82 @@ static gboolean enabled = FALSE;
 gboolean
 dhlrc_recipe_module_enabled ()
 {
-    return enabled;
+  return enabled;
 }
 
 void
 dhlrc_recipe_module_init ()
 {
-    DhModule *module = dh_search_inited_module ("recipe");
-    if (module)
-        {
-            init_fn = module->module_functions->pdata[0];
-            all_free = module->module_functions->pdata[1];
-            supported = module->module_functions->pdata[2];
-            supported_type = module->module_functions->pdata[3];
-            get_recipes = module->module_functions->pdata[4];
-            writer = module->module_functions->pdata[5];
-            pt_free = module->module_functions->pdata[6];
-            free_fn = module->module_functions->pdata[7];
-            enabled = TRUE;
-        }
+  DhModule *module = dh_search_inited_module ("recipe");
+  if (module)
+    {
+      init_fn = module->module_functions->pdata[0];
+      all_free = module->module_functions->pdata[1];
+      supported = module->module_functions->pdata[2];
+      supported_type = module->module_functions->pdata[3];
+      get_recipes = module->module_functions->pdata[4];
+      writer = module->module_functions->pdata[5];
+      pt_free = module->module_functions->pdata[6];
+      free_fn = module->module_functions->pdata[7];
+      enabled = TRUE;
+    }
 }
 
 void
 dhlrc_recipe_init (const char *libpath)
 {
-    if (init_fn)
-        init_fn (libpath);
+  if (init_fn)
+    init_fn (libpath);
 }
 
 void
 dhlrc_recipe_module_clean ()
 {
-    if (all_free)
-        all_free ();
+  if (all_free)
+    all_free ();
 }
 
 gboolean
 dhlrc_recipe_is_supported (const char *filename)
 {
-    if (supported)
-        return supported (filename);
-    return FALSE;
+  if (supported)
+    return supported (filename);
+  return FALSE;
 }
 
 gboolean
 dhlrc_recipe_is_supported_type (const char *type)
 {
-    if (supported_type)
-        return supported_type (type);
-    return FALSE;
+  if (supported_type)
+    return supported_type (type);
+  return FALSE;
 }
 
 DhRecipes *
 dhlrc_get_recipes (const char *filename)
 {
-    if (get_recipes)
-        return get_recipes (filename);
-    return NULL;
+  if (get_recipes)
+    return get_recipes (filename);
+  return NULL;
 }
 
 void
 dhlrc_pattern_translator_writer (PatternTransformer *pt, cJSON *json)
 {
-    if (writer)
-        writer (pt, json);
+  if (writer)
+    writer (pt, json);
 }
 
 void
 dhlrc_pattern_translator_free (PatternTransformer *pt)
 {
-    if (pt_free)
-        pt_free (pt);
+  if (pt_free)
+    pt_free (pt);
 }
 
 void
 dhlrc_recipes_free (DhRecipes *r)
 {
-    if (free_fn)
-        free_fn (r);
+  if (free_fn)
+    free_fn (r);
 }

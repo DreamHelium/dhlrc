@@ -141,10 +141,11 @@ lite_region_create_from_root_instance_cpp (DhNbtInstance &root, int r_num)
 
   auto rsize (region_dup);
   rsize.child ("Size");
-  auto get_pos = [] (DhNbtInstance instance, const char *str) {
-    instance.child (str);
-    return ABS (instance.get_int ());
-  };
+  auto get_pos = [] (DhNbtInstance instance, const char *str)
+    {
+      instance.child (str);
+      return ABS (instance.get_int ());
+    };
   out->region_size.x = get_pos (rsize, "x");
   out->region_size.y = get_pos (rsize, "y");
   out->region_size.z = get_pos (rsize, "z");

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dhlrc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-05 19:41+0800\n"
+"POT-Creation-Date: 2026-12-01 21:47+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../../src/dhlrc_list.c:323
+#: ../../src/dhlrc_list.c:369
 #, c-format
 msgid "Combined %d items to the new item list."
 msgstr ""
@@ -32,16 +32,16 @@ msgstr ""
 msgid "Modules:\n"
 msgstr ""
 
-#: ../../src/main.c:164
+#: ../../src/main.c:161
 #, c-format
 msgid "Unrecognized options "
 msgstr ""
 
-#: ../../src/main.c:189 ../../src/main.c:198
+#: ../../src/main.c:186 ../../src/main.c:195
 msgid "No GUI Module!"
 msgstr ""
 
-#: ../../src/main.c:201
+#: ../../src/main.c:198
 msgid "CLI interface is not supported yet!"
 msgstr ""
 
@@ -131,15 +131,15 @@ msgstr ""
 msgid "Description: %10"
 msgstr ""
 
-#: ../../src/qt/blockshowui.cpp:96
+#: ../../src/qt/blockshowui.cpp:101
 msgid "Loading"
 msgstr ""
 
-#: ../../src/qt/blockshowui.cpp:96 ../../src/qt/generalchoosedialog.cpp:63
+#: ../../src/qt/blockshowui.cpp:101 ../../src/qt/generalchoosedialog.cpp:64
 msgid "Cancel"
 msgstr ""
 
-#: ../../src/qt/blockshowui.cpp:105
+#: ../../src/qt/blockshowui.cpp:111
 msgid ""
 "Block name: %1\n"
 "Palette: \n"
@@ -154,7 +154,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: ../../src/qt/generalchoosedialog.cpp:62
+#: ../../src/qt/generalchoosedialog.cpp:63
 msgid "OK"
 msgstr ""
 
@@ -223,7 +223,7 @@ msgstr ""
 msgid "Loading file(s) to Region(s)."
 msgstr ""
 
-#: ../../src/qt/loadregionui.cpp:53 ../../src/qt/saveregionui.cpp:14
+#: ../../src/qt/loadregionui.cpp:53 ../../src/qt/saveregionui.cpp:17
 msgid "The following files are not added:\n"
 msgstr ""
 
@@ -270,48 +270,36 @@ msgstr ""
 msgid "&Close"
 msgstr ""
 
-#: ../../src/qt/mainwindow.cpp:39
+#: ../../src/qt/mainwindow.cpp:35
 msgid ""
 "Region is locked! It might not be the writer lock! Please try to close the "
 "window that's using the Region."
 msgstr ""
 
-#: ../../src/qt/mainwindow.cpp:130
-msgid "Load File"
-msgstr ""
-
-#: ../../src/qt/mainwindow.cpp:130
-msgid "Lua Script File (*.lua)"
-msgstr ""
-
-#: ../../src/qt/mainwindow.cpp:133 ../../src/qt/mainwindow.cpp:248
-#: ../../src/qt/mainwindow.cpp:252 ../../src/qt/mainwindow.cpp:281
-#: ../../src/qt/mainwindow.cpp:285 ../../src/qt/manage.cpp:33
-#: ../../src/qt/utility.cpp:90 ../../src/qt/nbt-reader/nbtreaderui.cpp:177
-msgid "Error!"
-msgstr ""
-
-#: ../../src/qt/mainwindow.cpp:133
-msgid "No file selected."
-msgstr ""
-
-#: ../../src/qt/mainwindow.cpp:150
+#: ../../src/qt/mainwindow.cpp:140
 msgid "General"
 msgstr ""
 
-#: ../../src/qt/mainwindow.cpp:151
+#: ../../src/qt/mainwindow.cpp:141
 msgid "Game"
 msgstr ""
 
-#: ../../src/qt/mainwindow.cpp:253 ../../src/qt/mainwindow.cpp:286
+#: ../../src/qt/mainwindow.cpp:242 ../../src/qt/mainwindow.cpp:246
+#: ../../src/qt/mainwindow.cpp:275 ../../src/qt/mainwindow.cpp:279
+#: ../../src/qt/manage.cpp:33 ../../src/qt/scriptui.cpp:29
+#: ../../src/qt/utility.cpp:92 ../../src/qt/nbt-reader/nbtreaderui.cpp:176
+msgid "Error!"
+msgstr ""
+
+#: ../../src/qt/mainwindow.cpp:247 ../../src/qt/mainwindow.cpp:280
 msgid "No Region or no Region selected!"
 msgstr ""
 
-#: ../../src/qt/mainwindow.cpp:292
+#: ../../src/qt/mainwindow.cpp:286
 msgid "Version: "
 msgstr ""
 
-#: ../../src/qt/mainwindow.cpp:293
+#: ../../src/qt/mainwindow.cpp:288
 msgid "About Litematica Reader"
 msgstr ""
 
@@ -388,27 +376,27 @@ msgstr ""
 msgid "Please enter a block name. (id name please)"
 msgstr ""
 
-#: ../../src/qt/paletteaddui.cpp:25
+#: ../../src/qt/paletteaddui.cpp:28
 msgid "Enter Name"
 msgstr ""
 
-#: ../../src/qt/paletteaddui.cpp:26
+#: ../../src/qt/paletteaddui.cpp:29
 msgid "Please enter a name."
 msgstr ""
 
-#: ../../src/qt/paletteaddui.cpp:27
+#: ../../src/qt/paletteaddui.cpp:30
 msgid "Enter Data"
 msgstr ""
 
-#: ../../src/qt/paletteaddui.cpp:28
+#: ../../src/qt/paletteaddui.cpp:31
 msgid "Please enter a data."
 msgstr ""
 
-#: ../../src/qt/paletteaddui.cpp:68 rc.cpp:249
+#: ../../src/qt/paletteaddui.cpp:71 rc.cpp:249
 msgid "Name"
 msgstr ""
 
-#: ../../src/qt/paletteaddui.cpp:68
+#: ../../src/qt/paletteaddui.cpp:71
 msgid "Data"
 msgstr ""
 
@@ -416,48 +404,64 @@ msgstr ""
 msgid "Invalid!"
 msgstr ""
 
-#: ../../src/qt/utility.cpp:72
+#: ../../src/qt/scriptui.cpp:16
+msgid "Execute Script"
+msgstr ""
+
+#: ../../src/qt/scriptui.cpp:25
+msgid "Load File"
+msgstr ""
+
+#: ../../src/qt/scriptui.cpp:26
+msgid "Lua Script File (*.lua)"
+msgstr ""
+
+#: ../../src/qt/scriptui.cpp:29
+msgid "No file selected."
+msgstr ""
+
+#: ../../src/qt/utility.cpp:73
 msgid "The task is cancelled."
 msgstr ""
 
-#: ../../src/qt/utility.cpp:76
+#: ../../src/qt/utility.cpp:77
 #, c-format
 msgid "Invalid file: %s."
 msgstr ""
 
-#: ../../src/qt/utility.cpp:95
+#: ../../src/qt/utility.cpp:98
 msgid "Loading %1"
 msgstr ""
 
-#: ../../src/qt/utility.cpp:103
+#: ../../src/qt/utility.cpp:106
 msgid "Enter Description"
 msgstr ""
 
-#: ../../src/qt/utility.cpp:104
+#: ../../src/qt/utility.cpp:107
 msgid "Enter description for the NBT file."
 msgstr ""
 
-#: ../../src/qt/utility.cpp:107
+#: ../../src/qt/utility.cpp:110
 msgid "No Description Entered!"
 msgstr ""
 
-#: ../../src/qt/utility.cpp:108
+#: ../../src/qt/utility.cpp:111
 msgid "No description entered! Will not add the NBT file!"
 msgstr ""
 
-#: ../../src/region.cpp:352 ../../src/region.cpp:623
+#: ../../src/region.cpp:352 ../../src/region.cpp:624
 msgid "Parsing blocks."
 msgstr ""
 
-#: ../../src/region.cpp:607
+#: ../../src/region.cpp:608
 msgid "Sorting"
 msgstr ""
 
-#: ../../src/qt/nbt-reader/nbtreaderui.cpp:177
+#: ../../src/qt/nbt-reader/nbtreaderui.cpp:176
 msgid "No NBT selected!"
 msgstr ""
 
-#: ../../src/qt/nbt-reader/nbtreaderui.cpp:294
+#: ../../src/qt/nbt-reader/nbtreaderui.cpp:292
 msgid " "
 msgstr ""
 

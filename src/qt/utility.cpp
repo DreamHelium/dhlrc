@@ -48,49 +48,52 @@ void
 dh::loadNbtFileAsync (QWidget *parent, QString filedir, bool askForDes)
 {
   auto func = [] (GTask *task, gpointer source_object, gpointer task_data,
-                  GCancellable *task_cancellable) -> void {
-    auto *data = static_cast<LoadAsyncStruct *> (task_data);
-    if (!data->des.isEmpty ())
-      {
-        auto instance
-            = new DhNbtInstance (data->filedir.toUtf8 (), data->setFunc,
-                                 data->main_klass, task_cancellable, 0, 100);
-        if (instance->get_original_nbt ())
-          {
-            dh_info_new (DH_TYPE_NBT_INTERFACE_CPP, instance,
-                         g_date_time_new_now_local (), data->des.toUtf8 (),
-                         nullptr, nullptr);
-            g_task_return_pointer (task, nullptr, nullptr);
-          }
-        else
-          {
-            ErrorWithParent *ewp = g_new0 (ErrorWithParent, 1);
-            ewp->parent = data->parent;
-            if (g_cancellable_is_cancelled (task_cancellable))
-              ewp->error
-                  = g_error_new (g_quark_from_static_string ("NBT_LOAD_FAIL"),
-                                 -1, _ ("The task is cancelled."));
-            else
-              ewp->error
-                  = g_error_new (g_quark_from_static_string ("NBT_LOAD_FAIL"),
-                                 -2, _ ("Invalid file: %s."),
-                                 data->filedir.toUtf8 ().constData ());
-            g_task_return_pointer (task, ewp, errorWithParentFree);
-          }
-      }
-  };
+                  GCancellable *task_cancellable) -> void
+    {
+      auto *data = static_cast<LoadAsyncStruct *> (task_data);
+      if (!data->des.isEmpty ())
+        {
+          auto instance
+              = new DhNbtInstance (data->filedir.toUtf8 (), data->setFunc,
+                                   data->main_klass, task_cancellable, 0, 100);
+          if (instance->get_original_nbt ())
+            {
+              dh_info_new (DH_TYPE_NBT_INTERFACE_CPP, instance,
+                           g_date_time_new_now_local (), data->des.toUtf8 (),
+                           nullptr, nullptr);
+              g_task_return_pointer (task, nullptr, nullptr);
+            }
+          else
+            {
+              ErrorWithParent *ewp = g_new0 (ErrorWithParent, 1);
+              ewp->parent = data->parent;
+              if (g_cancellable_is_cancelled (task_cancellable))
+                ewp->error = g_error_new (
+                    g_quark_from_static_string ("NBT_LOAD_FAIL"), -1,
+                    _ ("The task is cancelled."));
+              else
+                ewp->error = g_error_new (
+                    g_quark_from_static_string ("NBT_LOAD_FAIL"), -2,
+                    _ ("Invalid file: %s."),
+                    data->filedir.toUtf8 ().constData ());
+              g_task_return_pointer (task, ewp, errorWithParentFree);
+            }
+        }
+    };
 
   auto readyCallback
-      = [] (GObject *object, GAsyncResult *res, gpointer data) -> void {
-    GTask *task = G_TASK (res);
-    gpointer error = g_task_propagate_pointer (task, nullptr);
-    if (error)
-      {
-        auto ewp = static_cast<ErrorWithParent *> (error);
-        QMessageBox::critical (ewp->parent, _ ("Error!"), ewp->error->message);
-      }
-    delete static_cast<DhLoadObject *> (data);
-  };
+      = [] (GObject *object, GAsyncResult *res, gpointer data) -> void
+    {
+      GTask *task = G_TASK (res);
+      gpointer error = g_task_propagate_pointer (task, nullptr);
+      if (error)
+        {
+          auto ewp = static_cast<ErrorWithParent *> (error);
+          QMessageBox::critical (ewp->parent, _ ("Error!"),
+                                 ewp->error->message);
+        }
+      delete static_cast<DhLoadObject *> (data);
+    };
 
   QString basename = _ ("Loading %1");
   GFile *file = g_file_new_for_path (filedir.toUtf8 ());

@@ -11,7 +11,7 @@
 #include <QVBoxLayout>
 
 #define GENERALCHOOSEUI_START(type, needMulti)                                \
-    int ret = dh::setTypeUuid (type, needMulti, _ ("Select Option(s)"),       \
-                               _ ("Please select option(s)"));
+  int ret = dh::setTypeUuid (type, needMulti, _ ("Select Option(s)"),         \
+                             _ ("Please select option(s)"));
 
 #endif // GENERALCHOOSEUI_H

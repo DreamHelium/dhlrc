@@ -8,29 +8,30 @@
 #include <QWidget>
 #include "../region.h"
 
-
 QT_BEGIN_NAMESPACE
-namespace Ui { class RegionModifyUI; }
+namespace Ui
+{
+class RegionModifyUI;
+}
 QT_END_NAMESPACE
 
-class RegionModifyUI : public QWidget {
-Q_OBJECT
+class RegionModifyUI : public QWidget
+{
+  Q_OBJECT
 
 public:
-    explicit RegionModifyUI(QWidget *parent = nullptr);
-    ~RegionModifyUI() override;
+  explicit RegionModifyUI (QWidget *parent = nullptr);
+  ~RegionModifyUI () override;
 
 private:
-    Ui::RegionModifyUI *ui;
-    QString uuid{};
-    Region *region = nullptr;
-    void initData();
+  Ui::RegionModifyUI *ui;
+  QString uuid{};
+  Region *region = nullptr;
+  void initData ();
 
 private Q_SLOTS:
-    void okBtn_clicked();
-    void versionUpdate();
-
+  void okBtn_clicked ();
+  void versionUpdate ();
 };
 
-
-#endif //REGIONMODIFYUI_H
+#endif // REGIONMODIFYUI_H

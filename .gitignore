@@ -1,4 +1,4 @@
-# qtcreator-generated files 
+# qtcreator-generated files
 
 *.pro.user*
 *.txt.user*
@@ -23,6 +23,7 @@ temp/
 # po temporary
 
 po/*/*.po~
+po/dhlrc/rc.cpp
 
 # c clangd temporary
 

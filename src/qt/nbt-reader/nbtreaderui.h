@@ -14,31 +14,31 @@ class NbtReaderUI;
 
 class NbtReaderUI : public QWidget
 {
-    Q_OBJECT
+  Q_OBJECT
 
-  public:
-    explicit NbtReaderUI (QWidget *parent = nullptr);
-    NbtReaderUI (DhNbtInstance *instance, QWidget *parent = nullptr);
-    ~NbtReaderUI ();
-    bool failed = false;
+public:
+  explicit NbtReaderUI (QWidget *parent = nullptr);
+  NbtReaderUI (DhNbtInstance *instance, QWidget *parent = nullptr);
+  ~NbtReaderUI ();
+  bool failed = false;
 
-  private:
-    Ui::NbtReaderUI *ui;
-    QStandardItemModel *model;
-    DhNbtInstance instance;
-    QSortFilterProxyModel *proxyModel;
-    void initModel ();
-    void addModelTree (DhNbtInstance instance, QStandardItem *iroot);
+private:
+  Ui::NbtReaderUI *ui;
+  QStandardItemModel *model;
+  DhNbtInstance instance;
+  QSortFilterProxyModel *proxyModel;
+  void initModel ();
+  void addModelTree (DhNbtInstance instance, QStandardItem *iroot);
 
-  private Q_SLOTS:
-    void treeview_clicked ();
-    void textChanged_cb (QString str);
-    void modifyBtn_clicked ();
+private Q_SLOTS:
+  void treeview_clicked ();
+  void textChanged_cb (QString str);
+  void modifyBtn_clicked ();
 };
 
 extern "C"
 {
-    void init (DhModule *module);
+  void init (DhModule *module);
 }
 
 #endif

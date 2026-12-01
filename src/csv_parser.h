@@ -24,7 +24,7 @@ G_BEGIN_DECLS
 
 typedef GPtrArray DhCsvArray;
 
-DhCsvArray* dh_csv_parse(const char* data);
+DhCsvArray *dh_csv_parse (const char *data);
 
 G_END_DECLS
 

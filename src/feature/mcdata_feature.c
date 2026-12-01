@@ -48,124 +48,124 @@ static GetMap get_map = NULL;
 void
 dhlrc_mcdata_enable ()
 {
-    DhModule *module = dh_search_inited_module ("mcdata");
-    if (module)
-        {
-            init_tr = module->module_functions->pdata[0];
-            init_tr_from_content = module->module_functions->pdata[1];
-            get_tr = module->module_functions->pdata[2];
-            downloaded = module->module_functions->pdata[4];
-            getJSON = module->module_functions->pdata[5];
-            get_string = module->module_functions->pdata[6];
-            get_tr_file = module->module_functions->pdata[9];
-            cleanup_manifest = module->module_functions->pdata[10];
-            load_jar = module->module_functions->pdata[11];
-            load_version_map = module->module_functions->pdata[12];
-            inited = module->module_functions->pdata[13];
-            get_map = module->module_functions->pdata[14];
-            enabled = TRUE;
-        }
+  DhModule *module = dh_search_inited_module ("mcdata");
+  if (module)
+    {
+      init_tr = module->module_functions->pdata[0];
+      init_tr_from_content = module->module_functions->pdata[1];
+      get_tr = module->module_functions->pdata[2];
+      downloaded = module->module_functions->pdata[4];
+      getJSON = module->module_functions->pdata[5];
+      get_string = module->module_functions->pdata[6];
+      get_tr_file = module->module_functions->pdata[9];
+      cleanup_manifest = module->module_functions->pdata[10];
+      load_jar = module->module_functions->pdata[11];
+      load_version_map = module->module_functions->pdata[12];
+      inited = module->module_functions->pdata[13];
+      get_map = module->module_functions->pdata[14];
+      enabled = TRUE;
+    }
 }
 
 gboolean
 dhlrc_mcdata_enabled ()
 {
-    return enabled;
+  return enabled;
 }
 
 int
 dhlrc_init_translation_from_file (const char *filename,
                                   const char *large_version)
 {
-    if (init_tr)
-        return init_tr (filename, large_version);
-    return FALSE;
+  if (init_tr)
+    return init_tr (filename, large_version);
+  return FALSE;
 }
 
 int
 dhlrc_init_translation_from_content (const char *content,
                                      const char *large_version)
 {
-    if (init_tr_from_content)
-        init_tr_from_content (content, large_version);
-    return FALSE;
+  if (init_tr_from_content)
+    init_tr_from_content (content, large_version);
+  return FALSE;
 }
 
 const char *
 dhlrc_get_translation (const char *name, const char *large_version)
 {
-    if (get_tr)
-        return get_tr (name, large_version);
-    return name;
+  if (get_tr)
+    return get_tr (name, large_version);
+  return name;
 }
 
 int
 dhlrc_manifest_downloaded ()
 {
-    if (downloaded)
-        return downloaded ();
-    return FALSE;
+  if (downloaded)
+    return downloaded ();
+  return FALSE;
 }
 
 const cJSON *
 dhlrc_get_manifest ()
 {
-    if (getJSON)
-        return getJSON ();
-    return NULL;
+  if (getJSON)
+    return getJSON ();
+  return NULL;
 }
 
 char *
 dhlrc_get_version_json_string (const char *version, SetFunc set_func,
                                void *klass, int min, int max)
 {
-    if (get_string)
-        return get_string (version, set_func, klass, min, max);
-    return NULL;
+  if (get_string)
+    return get_string (version, set_func, klass, min, max);
+  return NULL;
 }
 
 char *
 dhlrc_get_translation_file (const char *filename, const char *large_version,
                             const char *lang)
 {
-    if (get_tr_file)
-        return get_tr_file (filename, large_version, lang);
-    return NULL;
+  if (get_tr_file)
+    return get_tr_file (filename, large_version, lang);
+  return NULL;
 }
 
 void
 dhlrc_cleanup_manifest ()
 {
-    if (cleanup_manifest)
-        cleanup_manifest ();
+  if (cleanup_manifest)
+    cleanup_manifest ();
 }
 
 void
 dhlrc_load_jar (const char *filename, int data_version)
 {
-    if (load_jar)
-        load_jar (filename, data_version);
+  if (load_jar)
+    load_jar (filename, data_version);
 }
 
 void
 dhlrc_load_version_map ()
 {
-    if (load_version_map)
-        load_version_map ();
+  if (load_version_map)
+    load_version_map ();
 }
 
 gboolean
 dhlrc_version_map_inited ()
 {
-    if (inited)
-        return inited ();
-    return FALSE;
+  if (inited)
+    return inited ();
+  return FALSE;
 }
 
 void *
 dhlrc_get_version_map ()
 {
-    if (get_map)
-        return get_map ();
-    return NULL;
+  if (get_map)
+    return get_map ();
+  return NULL;
 }

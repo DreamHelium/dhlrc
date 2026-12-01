@@ -5,7 +5,7 @@
 
 extern "C"
 {
-    extern void init (DhModule *module);
+  extern void init (DhModule *module);
 }
 
 #endif /* MODULE_H */

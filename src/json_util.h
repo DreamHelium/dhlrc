@@ -15,18 +15,17 @@
     You should have received a copy of the GNU Lesser General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 
-
 #ifndef JSON_UTIL_H
 #define JSON_UTIL_H
 
 #include <cjson/cJSON.h>
 
 #ifdef __cplusplus
-extern "C"{
+extern "C"
+{
 #endif
 
-cJSON* dhlrc_file_to_json(const char* pos);
-
+  cJSON *dhlrc_file_to_json (const char *pos);
 
 #ifdef __cplusplus
 }

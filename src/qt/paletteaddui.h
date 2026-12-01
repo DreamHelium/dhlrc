@@ -18,20 +18,20 @@ QT_END_NAMESPACE
 
 class PaletteAddUI : public QDialog
 {
-    Q_OBJECT
+  Q_OBJECT
 
-  public:
-    explicit PaletteAddUI (QWidget *parent = nullptr);
-    ~PaletteAddUI () override;
-    Palette *exec_r ();
+public:
+  explicit PaletteAddUI (QWidget *parent = nullptr);
+  ~PaletteAddUI () override;
+  Palette *exec_r ();
 
-  private:
-    Ui::PaletteAddUI *ui;
-    void updateUI ();
-    QStandardItemModel *model;
-    DhStrArray *names = nullptr;
-    DhStrArray *datas = nullptr;
-    QString name;
+private:
+  Ui::PaletteAddUI *ui;
+  void updateUI ();
+  QStandardItemModel *model;
+  DhStrArray *names = nullptr;
+  DhStrArray *datas = nullptr;
+  QString name;
 };
 
 #endif // DHLRC_PALETTEADDUI_H

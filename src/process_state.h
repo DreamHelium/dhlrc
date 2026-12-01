@@ -23,7 +23,7 @@
 
 G_BEGIN_DECLS
 
-ItemList* item_list_new_from_region(Region* region);
+ItemList *item_list_new_from_region (Region *region);
 
 G_END_DECLS
 
